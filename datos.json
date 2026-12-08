@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:47:30.099Z",
+  "updatedAt": "2026-12-08T22:52:40.901Z",
   "config": {
     "brand": {
       "logoUrl": "__PI_EXTERNAL_MAP__",
@@ -461,7 +461,6 @@
       "avatarUrl": "__PI_EXTERNAL_MAP__",
       "bio": "· Creador y divulgador de contenido de Paleontología Ibérica.\n· Creador, desarrollador y coordinador del PaleoMapa Virtual de la Península Ibérica (P.M.V.P.I.).\n· Participó en el año 2024, en la excavación del espinosáurido más completo de Europa en el yacimiento Virgen del Villar-II en la localidad de Igea, (La Rioja, España)\n· Paleoartista\n· Miembro del Grupo AmmuNeuro y Geociencias Arcoíris.",
       "url": "https://www.instagram.com/paleoiberia/",
-      "accessKey": "PI-PALEOIBE-WXW9",
       "accessKeyHash": "e145f7a4298b5fb971817bb92e7cb1858ba0d5d63d0def14a9fe2c40bbd4602f",
       "keyHash": "e145f7a4298b5fb971817bb92e7cb1858ba0d5d63d0def14a9fe2c40bbd4602f"
     },
@@ -470,7 +469,6 @@
       "accredited": true,
       "role": "Desarrolladora y mano derecha de PaleoIberia",
       "code": "PMVPI-002",
-      "accessKey": "PI-ESTELAST-RIPI",
       "accessKeyHash": "",
       "name": "Estela (Stelyavp)",
       "affiliation": "Estela (Stelyavp): Mano derecha de PaleoIberia (Argentina y España)",
