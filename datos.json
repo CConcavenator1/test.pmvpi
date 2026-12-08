@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T19:25:32.366Z",
+  "updatedAt": "2026-12-08T19:27:32.389Z",
   "texts": {
     "map-title": "🗺️ MAPA DE YACIMIENTOS Y FORMACIONES",
     "brand-title": "PALEOMAPA VIRTUAL DE LA PENÍNSULA IBÉRICA",
@@ -513,21 +513,21 @@
       "avatarUrl": "",
       "bio": "· Creador y divulgador de contenido de Paleontología Ibérica.\n· Creador, desarrollador y coordinador del PaleoMapa Virtual de la Península Ibérica (P.M.V.P.I.).\n· Participó en el año 2024, en la excavación del espinosáurido más completo de Europa en el yacimiento Virgen del Villar-II en la localidad de Igea, (La Rioja, España)\n· Paleoartista\n· Miembro del Grupo AmmuNeuro y Geociencias Arcoíris.",
       "url": "https://www.instagram.com/paleoiberia/",
-      "accessKeyHash": "00df15a17c5505484085e5b37534f26e89096e70afde838e47127500c6bbd204",
-      "keyHash": "fca188367ed719f3ba1d7ab3bff9529d0a7fe3e825e8da97b4b734a0aa1cacc3"
+      "accessKeyHash": "5fb5e50db6f71d753cb9030e5f748d9a1271b7bfc5ff01d986102ee85f605f7c",
+      "keyHash": "5fb5e50db6f71d753cb9030e5f748d9a1271b7bfc5ff01d986102ee85f605f7c"
     },
     {
       "id": "col-1796668582162",
       "accredited": true,
       "role": "Divulgador",
       "code": "PMVPI-002",
-      "accessKeyHash": "420042d84baeed07430348d927e57050e24993e44034e72d0049ca6ea3006fca",
+      "accessKeyHash": "473e425b6f1a912a6e2ed8d923edc003c6d1b5015f50086c1a3d3d051de933ba",
       "name": "Estela (Stelyavp)",
       "affiliation": "Estela (Stelyavp): Mano derecha de PaleoIberia (Argentina y España)",
       "avatarUrl": "",
       "bio": "· Pareja de PaleoIberia y mano derecha\n· Da el nombre a la mascota secundaria del canal de PaleoIberia: «Estela la Stegosaurus».",
       "url": "",
-      "keyHash": "a383cd3e7592eadbede8d6d36116212da8d2263a33ac5c0ce9ee15465c361fd0"
+      "keyHash": "473e425b6f1a912a6e2ed8d923edc003c6d1b5015f50086c1a3d3d051de933ba"
     }
   ],
   "clauses": [
@@ -593,5 +593,5 @@
   "branches": [],
   "geoScale": [],
   "excavationTeams": [],
-  "savedAt": 1796757904505
+  "savedAt": 1796758050675
 }
