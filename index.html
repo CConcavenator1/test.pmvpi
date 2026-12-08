@@ -451,6 +451,12 @@
       .pi-subpills{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #2b2623;}
       body.click-to-edit-on h1,body.click-to-edit-on h2,body.click-to-edit-on h3,body.click-to-edit-on p,body.click-to-edit-on #brand-logo-box{outline:2px dashed #38bdf8;outline-offset:3px;cursor:pointer;}
     </style><style id="pi-public-hide-editor">[data-editor-only],#editor-modal,#pi-ed-bar,#pi-github-pill,.editor-floating-bar{display:none!important;}</style>
+<style id="pi-public-hide-editor">
+            [data-editor-only], #editor-modal, #editor-dock, .editor-dock, .editor-bar, .editor-floating-bar,
+            [class*="editor-bar"], #open-editor-modal-btn, #toggle-inline-edit-btn, #btn-save-editable,
+            #btn-export-public, #pi-github-pill, #pi-ed-bar, #pi-gh-box { display: none !important; }
+            body.has-editor-bar { padding-bottom: 0 !important; }
+          </style>
 </head>
 <body class="has-editor-bar">
   <header class="topbar">
@@ -4434,5 +4440,23 @@
       <button type="button" id="pi-gh-sync-btn" style="background:#059669;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:11.5px;">☁️ Sync datos.json</button>
       <button type="button" id="pi-gh-pub-btn" style="background:#7c3aed;color:#fff;border:none;border-radius:999px;padding:4px 11px;cursor:pointer;font-weight:700;font-size:11.5px;">🌐 Publicar web</button>
       <button type="button" id="pi-gh-save-btn" style="background:#0284c7;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:11.5px;">💾 Guardar HTML</button>
-    </div><script id="pi-public-live">(()=>{fetch('./datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j._taxonExtra){const tx=document.getElementById('pi-taxon-extra-data');if(tx)tx.textContent=JSON.stringify(j._taxonExtra);localStorage.setItem('pi_taxon_extra_v1',JSON.stringify(j._taxonExtra));delete j._taxonExtra;}if(j._excavations){const ex=document.getElementById('pi-excavations-data');if(ex)ex.textContent=JSON.stringify(j._excavations);delete j._excavations;}delete j.updatedAt;const s=JSON.stringify(j);localStorage.setItem('paleoiberia_db_state_v7',s);const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=s;if(typeof window.applyThemeAndLogo==='function')window.applyThemeAndLogo();if(typeof window.renderAll==='function')window.renderAll();}).catch(()=>{});})();</script>
+    </div>`r`n<script id="pi-public-live">(()=>{fetch('./datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j._taxonExtra){const tx=document.getElementById('pi-taxon-extra-data');if(tx)tx.textContent=JSON.stringify(j._taxonExtra);localStorage.setItem('pi_taxon_extra_v1',JSON.stringify(j._taxonExtra));delete j._taxonExtra;}if(j._excavations){const ex=document.getElementById('pi-excavations-data');if(ex)ex.textContent=JSON.stringify(j._excavations);delete j._excavations;}delete j.updatedAt;const s=JSON.stringify(j);localStorage.setItem('paleoiberia_db_state_v7',s);const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=s;if(typeof window.applyThemeAndLogo==='function')window.applyThemeAndLogo();if(typeof window.renderAll==='function')window.renderAll();}).catch(()=>{});})();</script>
+<script>
+            (()=>{
+              const L = (() => { try { const d = JSON.parse(document.getElementById('paleoiberia-initial-data')?.textContent || '{}'); return d?.theme?.logoUrl || d?.brand?.logoUrl || ''; } catch(_) { return ''; } })();
+              setInterval(() => {
+                document.querySelectorAll('[data-editor-only], #editor-modal, #editor-dock, .editor-dock, .editor-bar, .editor-floating-bar, #pi-github-pill, #pi-ed-bar, #pi-gh-box').forEach(e => e.remove());
+                document.body?.classList.remove('click-to-edit-on', 'has-editor-bar', 'pi-inline-on', 'inline-edit-on');
+                if (L) {
+                  try {
+                    const k = 'paleoiberia_db_state_v7';
+                    const d = JSON.parse(localStorage.getItem(k) || '{}');
+                    if (d?.theme && !d.theme.logoUrl) { d.theme.logoUrl = L; localStorage.setItem(k, JSON.stringify(d)); if (typeof applyThemeAndLogo === 'function') applyThemeAndLogo(); }
+                  } catch(_) {}
+                  const img = document.getElementById('brand-custom-img');
+                  if (img && (!img.getAttribute('src') || img.classList.contains('hidden'))) { img.src = L; img.classList.remove('hidden'); document.getElementById('brand-default-svg')?.classList.add('hidden'); }
+                }
+              }, 700);
+            })();
+          </script>
 </body></html>
