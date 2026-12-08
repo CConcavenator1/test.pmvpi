@@ -1,22 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" class="dark" data-pi-public="true"><head>
-<script id="pi-obs-guard-script">(()=>{
-  if(window._piObsGuard) return;
-  window._piObsGuard = true;
-  const OrigMO = window.MutationObserver;
-  if(!OrigMO) return;
-  const isEditorNode = n => {
-    const el = n && (n.nodeType === 1 ? n : n.parentElement);
-    return !!(el && el.closest && el.closest('#editor-modal,#pi-ed-bar,#pi-cloud-pill,#pi-badge-modal,#pi-gh-modal'));
-  };
-  window.MutationObserver = function(cb) {
-    return new OrigMO((mutations, obs) => {
-      const external = mutations.filter(m => !isEditorNode(m.target));
-      if (external.length) cb(external, obs);
-    });
-  };
-  window.MutationObserver.prototype = OrigMO.prototype;
-})();</script>
+
 
 
 
@@ -466,5 +450,5 @@
       .pi-tx-extra-box{margin-top:6px;padding:12px;border-radius:10px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.3);display:flex;flex-direction:column;gap:8px;}
       .pi-subpills{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #2b2623;}
       body.click-to-edit-on h1,body.click-to-edit-on h2,body.click-to-edit-on h3,body.click-to-edit-on p,body.click-to-edit-on #brand-logo-box{outline:2px dashed #38bdf8;outline-offset:3px;cursor:pointer;}
-    </style><style>[data-editor-only], #editor-modal, #editor-drawer, #editor-drawer-backdrop, .editor-floating-bar { display: none !important; }</style></head>
+    </style><style>html, body { display: block !important; visibility: visible !important; opacity: 1 !important; overflow: auto !important; } [data-editor-only], #editor-modal, #editor-drawer, #editor-drawer-backdrop, .editor-floating-bar { display: none !important; }</style></head>
 </html>
