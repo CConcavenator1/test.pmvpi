@@ -4821,6 +4821,57 @@
     }
     .pi-tx-pub-val { color: var(--text-primary, #f5f5f4); line-height: 1.4; }
     .pi-tx-pub-full { grid-column: 1 / -1; }
+  </style><style id="pi-editor-unlock-css">
+    html, body { display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    #editor-modal { display: none; position: fixed; inset: 0; z-index: 99990; background: rgba(0,0,0,0.78); align-items: center; justify-content: center; padding: 16px; }
+    #editor-modal.open { display: flex !important; pointer-events: auto !important; }
+    #editor-modal .pi-ed-box { background: #141312; border: 1px solid #3f3a36; border-radius: 14px; width: 100%; max-width: 1040px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.85); }
+    #editor-modal .pi-ed-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #292522; background: #1a1816; flex-wrap: wrap; }
+    #editor-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #292522; background: #181614; flex-wrap: wrap; }
+    #editor-tabs .tab-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid #2e2a27; background: #211e1c; color: #d6d3d1; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #editor-tabs .tab-btn.active { border-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fbbf24; }
+  </style><style id="pi-collab-modal-css">
+    #collab-login-modal.open, #taxon-suggest-modal.open, #collab-dossier-modal.open {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      z-index: 99995 !important;
+    }
+    .pi-private-card-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+      font-size: 12px;
+      color: #d1fae5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style><style id="pi-taxon-rich-css">
+    .pi-tx-extra-box {
+      margin-top: 10px; padding: 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.30);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pi-tx-pub-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px; margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .pi-tx-pub-item {
+      padding: 8px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+    }
+    .pi-tx-pub-lbl {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em;
+      color: #fbbf24; font-weight: 700; margin-bottom: 2px;
+    }
+    .pi-tx-pub-val { color: var(--text-primary, #f5f5f4); line-height: 1.4; }
+    .pi-tx-pub-full { grid-column: 1 / -1; }
   </style><style id="pi-public-hide-editor">[data-editor-only],#editor-modal,#pi-ed-bar,#pi-github-pill,.editor-floating-bar{display:none!important;}</style>
 </head>
 <body class="has-editor-bar">
