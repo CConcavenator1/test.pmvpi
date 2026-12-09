@@ -3651,6 +3651,57 @@
     }
     .pi-tx-pub-val { color: var(--text-primary, #f5f5f4); line-height: 1.4; }
     .pi-tx-pub-full { grid-column: 1 / -1; }
+  </style><style id="pi-editor-unlock-css">
+    html, body { display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    #editor-modal { display: none; position: fixed; inset: 0; z-index: 99990; background: rgba(0,0,0,0.78); align-items: center; justify-content: center; padding: 16px; }
+    #editor-modal.open { display: flex !important; pointer-events: auto !important; }
+    #editor-modal .pi-ed-box { background: #141312; border: 1px solid #3f3a36; border-radius: 14px; width: 100%; max-width: 1040px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.85); }
+    #editor-modal .pi-ed-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #292522; background: #1a1816; flex-wrap: wrap; }
+    #editor-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #292522; background: #181614; flex-wrap: wrap; }
+    #editor-tabs .tab-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid #2e2a27; background: #211e1c; color: #d6d3d1; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #editor-tabs .tab-btn.active { border-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fbbf24; }
+  </style><style id="pi-collab-modal-css">
+    #collab-login-modal.open, #taxon-suggest-modal.open, #collab-dossier-modal.open {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      z-index: 99995 !important;
+    }
+    .pi-private-card-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+      font-size: 12px;
+      color: #d1fae5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style><style id="pi-taxon-rich-css">
+    .pi-tx-extra-box {
+      margin-top: 10px; padding: 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.30);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pi-tx-pub-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px; margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .pi-tx-pub-item {
+      padding: 8px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+    }
+    .pi-tx-pub-lbl {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em;
+      color: #fbbf24; font-weight: 700; margin-bottom: 2px;
+    }
+    .pi-tx-pub-val { color: var(--text-primary, #f5f5f4); line-height: 1.4; }
+    .pi-tx-pub-full { grid-column: 1 / -1; }
   </style><style id="pi-public-hide-editor">[data-editor-only],#editor-modal,#pi-ed-bar,#pi-github-pill,.editor-floating-bar{display:none!important;}</style>
 </head>
 <body class="has-editor-bar">
@@ -3888,32 +3939,7 @@
         <button type="button" class="toggle-chip active" id="view-cards-btn">Tarjetas</button>
         <button type="button" class="toggle-chip" id="view-table-btn">Tabla</button>
       </div>
-      <div id="catalog-container"><div class="grid-cards">
-            <div class="card">
-              <div>
-                <div class="card-top">
-                  <span class="card-tag" style="border-color:#64748b;color:#94a3b8">Dinosauria</span>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <span class="card-code">ES · ?–? Ma</span>
-                    
-                  </div>
-                </div>
-                
-                <div class="card-title" style="font-style:italic;margin-top:8px;">Nuevo taxón ibérico</div>
-                <div class="card-body" style="margin-top:6px;">📍 Sin yacimiento (España)</div>
-                <div class="card-body">🪨 Formación no especificada</div>
-                
-                
-              </div>
-              <div class="card-meta">
-                <span>Material referido</span>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  
-                  
-                </div>
-              </div>
-            </div>
-          </div></div>
+      <div id="catalog-container"><div class="grid-cards"></div></div>
     </section><section id="colaboradores" class="panel" data-section-id="colaboradores">
       <div class="section-header">
         <div>
@@ -3939,7 +3965,7 @@
               </div>
               <div style="margin-top:6px;"><span class="accredited-seal">🏅 Socio Acreditado · P.M.V.P.I.</span></div>
               <div class="collab-header">
-                <img src="__PI_EXTERNAL_MAP__" alt="PaleoIberia (Iberia-X)" class="collab-avatar">
+                <div class="collab-avatar">P(</div>
                 <div>
                   <div class="card-title">PaleoIberia (Iberia-X)</div>
                   <div class="card-sub">PaleoIberia (Iberia-X): Divulgador y creador de contenido (España)</div>
@@ -3963,7 +3989,7 @@
           <div class="card is-accredited">
             <div>
               <div class="card-top">
-                <span class="card-tag">Desarrolladora y mano derecha de PaleoIberia</span>
+                <span class="card-tag">Divulgador</span>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <span class="card-code">PMVPI-002</span>
                   
@@ -7757,7 +7783,7 @@
   })();
   </script>
 <script id="pi-del-fix">(()=>{document.querySelectorAll('[data-del-site],[data-del-taxon],[data-del-museum],[data-del-study],[data-del-paleoart],[data-del-collaborator],[data-del-clause],[data-del-clade],[data-del-period],[data-del-custom-section],[data-del-cfield],[data-quick-del]').forEach(b=>b.removeAttribute('onclick'));})();new MutationObserver(()=>{document.querySelectorAll('[data-del-site],[data-del-taxon],[data-del-museum],[data-del-study],[data-del-paleoart],[data-del-collaborator],[data-del-clause],[data-del-clade],[data-del-period],[data-del-custom-section],[data-del-cfield],[data-quick-del]').forEach(b=>b.removeAttribute('onclick'));}).observe(document.body,{childList:true,subtree:true});</script><script id="pi-clade-fix">(()=>{document.querySelectorAll('[onclick*="stopPropagation"]').forEach(el=>{const c=el.getAttribute('onclick')||'';const n=c.replace(/event\.stopPropagation\(\);?/g,'').trim();n?el.setAttribute('onclick',n):el.removeAttribute('onclick');});})();new MutationObserver(()=>{document.querySelectorAll('[onclick*="stopPropagation"]').forEach(el=>{const c=el.getAttribute('onclick')||'';const n=c.replace(/event\.stopPropagation\(\);?/g,'').trim();n?el.setAttribute('onclick',n):el.removeAttribute('onclick');});}).observe(document.body,{childList:true,subtree:true});</script><script id="pi-hex-inputs">(()=>{document.querySelectorAll('#editor-modal-body input[type="color"]').forEach(c=>{if(c.dataset.hexLinked)return;c.dataset.hexLinked='1';const w=document.createElement('div');w.style.cssText='display:flex;gap:6px;align-items:center;';c.parentNode.insertBefore(w,c);c.style.cssText='width:46px;min-width:46px;height:36px;padding:2px;cursor:pointer;';const t=document.createElement('input');t.type='text';t.className='ed-input';t.maxLength=7;t.placeholder='#000000';t.style.cssText="font-family:'JetBrains Mono',monospace;text-transform:uppercase;padding:6px 8px;";t.value=c.value.toUpperCase();w.append(c,t);c.addEventListener('input',()=>{t.value=c.value.toUpperCase();});t.addEventListener('input',()=>{let v=t.value.trim();if(v&&!v.startsWith('#'))v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v)){c.value=v.toLowerCase();c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}));}});});})();new MutationObserver(()=>{document.querySelectorAll('#editor-modal-body input[type="color"]').forEach(c=>{if(c.dataset.hexLinked)return;c.dataset.hexLinked='1';const w=document.createElement('div');w.style.cssText='display:flex;gap:6px;align-items:center;';c.parentNode.insertBefore(w,c);c.style.cssText='width:46px;min-width:46px;height:36px;padding:2px;cursor:pointer;';const t=document.createElement('input');t.type='text';t.className='ed-input';t.maxLength=7;t.placeholder='#000000';t.style.cssText="font-family:'JetBrains Mono',monospace;text-transform:uppercase;padding:6px 8px;";t.value=c.value.toUpperCase();w.append(c,t);c.addEventListener('input',()=>{t.value=c.value.toUpperCase();});t.addEventListener('input',()=>{let v=t.value.trim();if(v&&!v.startsWith('#'))v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v)){c.value=v.toLowerCase();c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}));}});});}).observe(document.body,{childList:true,subtree:true});</script><script id="pi-rich-map-script">(()=>{const getS=()=>{try{const l=localStorage.getItem('paleoiberia_db_state_v7');if(l)return JSON.parse(l);}catch(_){}try{return JSON.parse(document.getElementById('paleoiberia-initial-data').textContent);}catch(_){return{sites:[],taxa:[]};}};const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const enhance=()=>{const box=document.getElementById('map-sites-cards');if(!box||box.dataset.piLock==='1')return;const db=getS();const sites=db.sites||[];const taxa=(db.taxa||[]).filter(t=>t.showInMap!==false);if(!sites.length)return;box.dataset.piLock='1';box.innerHTML=sites.map(s=>{const col=s.color||'#f43f5e';const tokens=(`${s.name||''} ${s.location||''} ${s.formation||''}`).toLowerCase().split(/[\s,;/()·-]+/).filter(w=>w.length>3&&!['cuenca','españa','portugal','superior','inferior','medio','grupo','formación','formacion'].includes(w));const linked=taxa.filter(t=>{const hay=(`${t.site||''} ${t.formation||''} ${t.country||''}`).toLowerCase();return tokens.some(k=>hay.includes(k));});const forms=[...new Set([s.formation,...linked.map(t=>t.formation)].map(x=>(x||'').trim()).filter(Boolean))];const holos=linked.filter(t=>(t.status||'').toLowerCase().includes('holotipo')).length;return`<div class="card pi-site-rich" data-rich-site="${esc(s.id)}" style="--site-col:${esc(col)}"><div><div class="card-top"><span class="card-tag" style="border-color:${esc(col)};color:${esc(col)}">📍 ${esc(s.location||'Península Ibérica')}</span><span class="card-code">${esc(s.age||'Mesozoico')}</span></div>${s.imageUrl?`<div class="taxon-thumb" style="margin-top:8px;height:110px;"><img src="${esc(s.imageUrl)}" alt="${esc(s.name)}"></div>`:''}<div class="card-title" style="margin-top:7px;">${esc(s.name)}</div>${forms.length?`<div class="card-body" style="margin-top:4px;color:#fbbf24;font-size:12px;">🪨 <strong>Formaciones:</strong> ${esc(forms.slice(0,3).join(' · '))}</div>`:''}${s.desc?`<div class="card-body" style="margin-top:5px;">${esc(s.desc)}</div>`:''}<div class="pi-site-pills">${linked.slice(0,5).map(t=>`<button type="button" class="pi-taxon-chip" data-jump-taxon="${esc(t.name)}">${esc(t.name)}${(t.status||'').toLowerCase().includes('holotipo')?' ★':''}</button>`).join('')}${linked.length>5?`<span class="card-code">+${linked.length-5} más</span>`:''}</div></div><div class="pi-site-actions"><span>🦴 <strong>${linked.length}</strong> taxones${holos?` · <span style="color:#fbbf24;">★ ${holos} holotipo${holos>1?'s':''}</span>`:''}</span><button type="button" class="mini-btn" data-filter-site="${esc(tokens[0]||s.name)}">🔍 Ver en catálogo →</button></div></div>`;
-}).join('');setTimeout(()=>{delete box.dataset.piLock;},30);};const patchEditor=()=>{document.querySelectorAll('#editor-modal-body [data-site-field$=":age"]').forEach(ageInp=>{const acc=ageInp.closest('.ed-accordion-body');if(!acc||acc.querySelector('[data-extra-site-fields]'))return;const id=ageInp.getAttribute('data-site-field').split(':')[0];const db=getS();const s=(db.sites||[]).find(x=>String(x.id)===String(id))||{};const wrap=document.createElement('div');wrap.setAttribute('data-extra-site-fields','1');wrap.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:4px;';wrap.innerHTML=`<div class="field-row"><div class="field-group"><label>Formación geológica principal</label><input class="ed-input" data-site-field="${esc(id)}:formation" value="${esc(s.formation||'')}" placeholder="Ej. Fm. Villar del Arzobispo / Lourinhã"></div><div class="field-group"><label>Imagen del afloramiento (URL opcional)</label><input class="ed-input" data-site-field="${esc(id)}:imageUrl" value="${esc(s.imageUrl||'')}" placeholder="https://..."></div></div><div class="field-group"><label>Descripción paleoambiental / notas del yacimiento</label><textarea class="ed-textarea" style="min-height:56px;" data-site-field="${esc(id)}:desc" placeholder="Ambiente sedimentario, relevancia tafonómica...">${esc(s.desc||'')}</textarea></div>`;acc.appendChild(wrap);});};document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-rich-site]');if(!c)return;const pin=document.querySelector(`#map-pins-layer [data-pin-id="${CSS.escape(c.getAttribute('data-rich-site'))}"] circle`);if(pin){pin.setAttribute('r','11');pin.setAttribute('stroke','#fbbf24');}});document.addEventListener('mouseout',e=>{const c=e.target.closest('[data-rich-site]');if(!c)return;const pin=document.querySelector(`#map-pins-layer [data-pin-id="${CSS.escape(c.getAttribute('data-rich-site'))}"] circle`);if(pin){pin.setAttribute('r','7');pin.setAttribute('stroke','#fff');}});document.addEventListener('click',e=>{const tBtn=e.target.closest('[data-jump-taxon],[data-filter-site]');if(!tBtn)return;const q=tBtn.getAttribute('data-jump-taxon')||tBtn.getAttribute('data-filter-site')||'';const inp=document.getElementById('catalog-search');if(inp){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'});}});new MutationObserver(()=>{enhance();patchEditor();}).observe(document.body,{childList:true,subtree:true});enhance();patchEditor();})();</script><script id="pi-grp-fm-script">(()=>{const KEY='paleoiberia_db_state_v7';const getS=()=>{try{const l=localStorage.getItem(KEY);if(l)return JSON.parse(l);}catch(_){}try{return JSON.parse(document.getElementById('paleoiberia-initial-data').textContent);}catch(_){return{sites:[],taxa:[]};}};const saveS=db=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(_){}const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=JSON.stringify(db);};const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const renderCards=()=>{const box=document.getElementById('map-sites-cards');if(!box||box.dataset.piGrpLock==='1')return;const db=getS();const units=db.sites||[];const taxa=(db.taxa||[]).filter(t=>t.showInMap!==false);if(!units.length)return;box.dataset.piGrpLock='1';box.innerHTML=units.map(u=>{const col=u.color||'#f43f5e';const tokens=(`${u.name||''} ${u.location||''}`).toLowerCase().split(/[\s,;/()·-]+/).filter(w=>w.length>3&&!['grupo','formación','formacion','españa','portugal','superior','inferior','medio','unidad'].includes(w));const linked=taxa.filter(t=>{const hay=(`${t.formation||''} ${t.site||''} ${t.country||''}`).toLowerCase();return tokens.some(k=>hay.includes(k));});let yacs=Array.isArray(u.yacimientosList)?u.yacimientosList:null;if(!yacs){const mapY=new Map();linked.forEach(t=>{const ynm=(t.site||'').trim();if(ynm&&!mapY.has(ynm.toLowerCase()))mapY.set(ynm.toLowerCase(),{name:ynm,municipality:t.country||'',level:t.stage||t.period||'',facies:''});});yacs=[...mapY.values()];}const holos=linked.filter(t=>(t.status||'').toLowerCase().includes('holotipo')).length;const yacHtml=yacs.length?`<div class="pi-yac-block"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">⛏️ Yacimientos en esta unidad (${yacs.length})</div>${yacs.map(y=>{const yLow=(y.name||'').toLowerCase();const yTaxa=linked.filter(t=>(t.site||'').toLowerCase().includes(yLow)||yLow.includes((t.site||'').toLowerCase()||'__none__'));return`<div class="pi-yac-item"><div class="pi-yac-head" data-filter-site="${esc(y.name)}"><span>📍 ${esc(y.name)}</span><span class="card-code">${esc(y.level||'')}</span></div>${y.municipality?`<div class="pi-yac-meta">🗺️ <strong>Localidad / Prov.:</strong> ${esc(y.municipality)}</div>`:''}${y.facies?`<div class="pi-yac-meta">🧱 <strong>Nivel / Litología:</strong> ${esc(y.facies)}</div>`:''}<div class="pi-site-pills">${yTaxa.slice(0,4).map(t=>`<button type="button" class="pi-taxon-chip" data-jump-taxon="${esc(t.name)}">${esc(t.name)}${(t.status||'').toLowerCase().includes('holotipo')?' ★':''}</button>`).join('')}${yTaxa.length>4?`<span class="card-code">+${yTaxa.length-4}</span>`:''}</div></div>`;}).join('')}</div>`:'';return`<div class="card pi-site-rich" data-rich-site="${esc(u.id)}" style="--site-col:${esc(col)}"><div><div class="card-top"><span class="card-tag" style="border-color:${esc(col)};color:${esc(col)}">🪨 ${esc(u.location||'Unidad Litoestratigráfica')}</span><span class="card-code">${esc(u.age||'Mesozoico')}</span></div>${u.imageUrl?`<div class="taxon-thumb" style="margin-top:8px;height:110px;"><img src="${esc(u.imageUrl)}" alt="${esc(u.name)}"></div>`:''}<div class="card-title" style="margin-top:7px;">${esc(u.name)}</div>${u.desc?`<div class="card-body" style="margin-top:5px;">${esc(u.desc)}</div>`:''}${yacHtml}</div><div class="pi-site-actions"><span>🦴 <strong>${linked.length}</strong> taxones${holos?` · <span style="color:#fbbf24;">★ ${holos} holotipo${holos>1?'s':''}</span>`:''}</span><button type="button" class="mini-btn" data-filter-site="${esc(tokens[0]||u.name)}">🔍 Ver formación →</button></div></div>`;}).join('');setTimeout(()=>{delete box.dataset.piGrpLock;},40);};const patchEditor=()=>{const addMain=document.getElementById('btn-add-site');if(addMain&&!addMain.dataset.renamedGrp){addMain.dataset.renamedGrp='1';addMain.textContent='+ Añadir Grupo / Formación al Mapa';}document.querySelectorAll('#editor-modal-body [data-site-field$=":age"]').forEach(ageInp=>{const acc=ageInp.closest('.ed-accordion-body');if(!acc)return;acc.querySelectorAll('label').forEach(lb=>{if(lb.textContent.includes('Nombre del yacimiento'))lb.textContent='Grupo / Formación geológica';if(lb.textContent.trim()==='Ubicación')lb.textContent='Área / Región geográfica';});acc.querySelector('[data-fm-editor]')?.remove();if(acc.querySelector('[data-yac-editor]'))return;const id=ageInp.getAttribute('data-site-field').split(':')[0];const box=document.createElement('div');box.setAttribute('data-yac-editor','1');box.style.cssText='margin-top:8px;padding:10px;border-radius:10px;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.28);display:flex;flex-direction:column;gap:8px;';const draw=()=>{const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(!u)return;if(!Array.isArray(u.yacimientosList)){u.yacimientosList=[];saveS(db);}box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:12px;color:#38bdf8;">⛏️ Yacimientos de este Grupo / Formación (${u.yacimientosList.length})</strong><button type="button" class="mini-btn" data-add-yac="${esc(id)}">+ Añadir yacimiento</button></div>${u.yacimientosList.map((y,idx)=>`<div style="padding:8px;border-radius:8px;background:#161513;border:1px solid #2b2825;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:#a8a29e;font-family:'JetBrains Mono',monospace;">Yacimiento #${idx+1}</span><button type="button" class="mini-btn danger" data-del-yac="${esc(id)}:${idx}">Eliminar</button></div><div class="field-row"><div class="field-group"><label>Nombre del Yacimiento</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:name" value="${esc(y.name||'')}" placeholder="Ej. La Cantalera / Las Hoyas / El Castellar"></div><div class="field-group"><label>Localidad / Provincia</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:municipality" value="${esc(y.municipality||'')}" placeholder="Ej. Josa, Teruel / Cuenca"></div></div><div class="field-row"><div class="field-group"><label>Piso / Edad específica</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:level" value="${esc(y.level||'')}" placeholder="Ej. Barremiense inferior"></div><div class="field-group"><label>Litología / Ambiente sedimentario</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:facies" value="${esc(y.facies||'')}" placeholder="Ej. Calizas litográficas lacustres"></div></div></div>`).join('')}`;};draw();box.addEventListener('click',e=>{const addBtn=e.target.closest('[data-add-yac]');if(addBtn){const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u){u.yacimientosList=u.yacimientosList||[];u.yacimientosList.push({name:'Nuevo yacimiento',municipality:'',level:'',facies:''});saveS(db);draw();renderCards();}}const delBtn=e.target.closest('[data-del-yac]');if(delBtn){const idx=Number(delBtn.getAttribute('data-del-yac').split(':')[1]);const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u&&Array.isArray(u.yacimientosList)){u.yacimientosList.splice(idx,1);saveS(db);draw();renderCards();}}});box.addEventListener('input',e=>{const inp=e.target.closest('[data-yac-edit]');if(!inp)return;const[,idx,prop]=inp.getAttribute('data-yac-edit').split(':');const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u&&u.yacimientosList&&u.yacimientosList[Number(idx)]){u.yacimientosList[Number(idx)][prop]=inp.value;saveS(db);renderCards();}});acc.appendChild(box);});};new MutationObserver(()=>{renderCards();patchEditor();}).observe(document.body,{childList:true,subtree:true});renderCards();patchEditor();})();</script><script id="pi-excavations-data" type="application/json">[]</script><script id="pi-taxon-extra-data" type="application/json">{}</script>
+}).join('');setTimeout(()=>{delete box.dataset.piLock;},30);};const patchEditor=()=>{document.querySelectorAll('#editor-modal-body [data-site-field$=":age"]').forEach(ageInp=>{const acc=ageInp.closest('.ed-accordion-body');if(!acc||acc.querySelector('[data-extra-site-fields]'))return;const id=ageInp.getAttribute('data-site-field').split(':')[0];const db=getS();const s=(db.sites||[]).find(x=>String(x.id)===String(id))||{};const wrap=document.createElement('div');wrap.setAttribute('data-extra-site-fields','1');wrap.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:4px;';wrap.innerHTML=`<div class="field-row"><div class="field-group"><label>Formación geológica principal</label><input class="ed-input" data-site-field="${esc(id)}:formation" value="${esc(s.formation||'')}" placeholder="Ej. Fm. Villar del Arzobispo / Lourinhã"></div><div class="field-group"><label>Imagen del afloramiento (URL opcional)</label><input class="ed-input" data-site-field="${esc(id)}:imageUrl" value="${esc(s.imageUrl||'')}" placeholder="https://..."></div></div><div class="field-group"><label>Descripción paleoambiental / notas del yacimiento</label><textarea class="ed-textarea" style="min-height:56px;" data-site-field="${esc(id)}:desc" placeholder="Ambiente sedimentario, relevancia tafonómica...">${esc(s.desc||'')}</textarea></div>`;acc.appendChild(wrap);});};document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-rich-site]');if(!c)return;const pin=document.querySelector(`#map-pins-layer [data-pin-id="${CSS.escape(c.getAttribute('data-rich-site'))}"] circle`);if(pin){pin.setAttribute('r','11');pin.setAttribute('stroke','#fbbf24');}});document.addEventListener('mouseout',e=>{const c=e.target.closest('[data-rich-site]');if(!c)return;const pin=document.querySelector(`#map-pins-layer [data-pin-id="${CSS.escape(c.getAttribute('data-rich-site'))}"] circle`);if(pin){pin.setAttribute('r','7');pin.setAttribute('stroke','#fff');}});document.addEventListener('click',e=>{const tBtn=e.target.closest('[data-jump-taxon],[data-filter-site]');if(!tBtn)return;const q=tBtn.getAttribute('data-jump-taxon')||tBtn.getAttribute('data-filter-site')||'';const inp=document.getElementById('catalog-search');if(inp){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'});}});new MutationObserver(()=>{enhance();patchEditor();}).observe(document.body,{childList:true,subtree:true});enhance();patchEditor();})();</script><script id="pi-grp-fm-script">(()=>{const KEY='paleoiberia_db_state_v7';const getS=()=>{try{const l=localStorage.getItem(KEY);if(l)return JSON.parse(l);}catch(_){}try{return JSON.parse(document.getElementById('paleoiberia-initial-data').textContent);}catch(_){return{sites:[],taxa:[]};}};const saveS=db=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(_){}const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=JSON.stringify(db);};const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const renderCards=()=>{const box=document.getElementById('map-sites-cards');if(!box||box.dataset.piGrpLock==='1')return;const db=getS();const units=db.sites||[];const taxa=(db.taxa||[]).filter(t=>t.showInMap!==false);if(!units.length)return;box.dataset.piGrpLock='1';box.innerHTML=units.map(u=>{const col=u.color||'#f43f5e';const tokens=(`${u.name||''} ${u.location||''}`).toLowerCase().split(/[\s,;/()·-]+/).filter(w=>w.length>3&&!['grupo','formación','formacion','españa','portugal','superior','inferior','medio','unidad'].includes(w));const linked=taxa.filter(t=>{const hay=(`${t.formation||''} ${t.site||''} ${t.country||''}`).toLowerCase();return tokens.some(k=>hay.includes(k));});let yacs=Array.isArray(u.yacimientosList)?u.yacimientosList:null;if(!yacs){const mapY=new Map();linked.forEach(t=>{const ynm=(t.site||'').trim();if(ynm&&!mapY.has(ynm.toLowerCase()))mapY.set(ynm.toLowerCase(),{name:ynm,municipality:t.country||'',level:t.stage||t.period||'',facies:''});});yacs=[...mapY.values()];}const holos=linked.filter(t=>(t.status||'').toLowerCase().includes('holotipo')).length;const yacHtml=yacs.length?`<div class="pi-yac-block"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">⛏️ Yacimientos en esta unidad (${yacs.length})</div>${yacs.map(y=>{const yLow=(y.name||'').toLowerCase();const yTaxa=linked.filter(t=>(t.site||'').toLowerCase().includes(yLow)||yLow.includes((t.site||'').toLowerCase()||'__none__'));return`<div class="pi-yac-item"><div class="pi-yac-head" data-filter-site="${esc(y.name)}"><span>📍 ${esc(y.name)}</span><span class="card-code">${esc(y.level||'')}</span></div>${y.municipality?`<div class="pi-yac-meta">🗺️ <strong>Localidad / Prov.:</strong> ${esc(y.municipality)}</div>`:''}${y.facies?`<div class="pi-yac-meta">🧱 <strong>Nivel / Litología:</strong> ${esc(y.facies)}</div>`:''}<div class="pi-site-pills">${yTaxa.slice(0,4).map(t=>`<button type="button" class="pi-taxon-chip" data-jump-taxon="${esc(t.name)}">${esc(t.name)}${(t.status||'').toLowerCase().includes('holotipo')?' ★':''}</button>`).join('')}${yTaxa.length>4?`<span class="card-code">+${yTaxa.length-4}</span>`:''}</div></div>`;}).join('')}</div>`:'';return`<div class="card pi-site-rich" data-rich-site="${esc(u.id)}" style="--site-col:${esc(col)}"><div><div class="card-top"><span class="card-tag" style="border-color:${esc(col)};color:${esc(col)}">🪨 ${esc(u.location||'Unidad Litoestratigráfica')}</span><span class="card-code">${esc(u.age||'Mesozoico')}</span></div>${u.imageUrl?`<div class="taxon-thumb" style="margin-top:8px;height:110px;"><img src="${esc(u.imageUrl)}" alt="${esc(u.name)}"></div>`:''}<div class="card-title" style="margin-top:7px;">${esc(u.name)}</div>${u.desc?`<div class="card-body" style="margin-top:5px;">${esc(u.desc)}</div>`:''}${yacHtml}</div><div class="pi-site-actions"><span>🦴 <strong>${linked.length}</strong> taxones${holos?` · <span style="color:#fbbf24;">★ ${holos} holotipo${holos>1?'s':''}</span>`:''}</span><button type="button" class="mini-btn" data-filter-site="${esc(tokens[0]||u.name)}">🔍 Ver formación →</button></div></div>`;}).join('');setTimeout(()=>{delete box.dataset.piGrpLock;},40);};const patchEditor=()=>{const addMain=document.getElementById('btn-add-site');if(addMain&&!addMain.dataset.renamedGrp){addMain.dataset.renamedGrp='1';addMain.textContent='+ Añadir Grupo / Formación al Mapa';}document.querySelectorAll('#editor-modal-body [data-site-field$=":age"]').forEach(ageInp=>{const acc=ageInp.closest('.ed-accordion-body');if(!acc)return;acc.querySelectorAll('label').forEach(lb=>{if(lb.textContent.includes('Nombre del yacimiento'))lb.textContent='Grupo / Formación geológica';if(lb.textContent.trim()==='Ubicación')lb.textContent='Área / Región geográfica';});acc.querySelector('[data-fm-editor]')?.remove();if(acc.querySelector('[data-yac-editor]'))return;const id=ageInp.getAttribute('data-site-field').split(':')[0];const box=document.createElement('div');box.setAttribute('data-yac-editor','1');box.style.cssText='margin-top:8px;padding:10px;border-radius:10px;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.28);display:flex;flex-direction:column;gap:8px;';const draw=()=>{const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(!u)return;if(!Array.isArray(u.yacimientosList)){u.yacimientosList=[];saveS(db);}box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:12px;color:#38bdf8;">⛏️ Yacimientos de este Grupo / Formación (${u.yacimientosList.length})</strong><button type="button" class="mini-btn" data-add-yac="${esc(id)}">+ Añadir yacimiento</button></div>${u.yacimientosList.map((y,idx)=>`<div style="padding:8px;border-radius:8px;background:#161513;border:1px solid #2b2825;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:#a8a29e;font-family:'JetBrains Mono',monospace;">Yacimiento #${idx+1}</span><button type="button" class="mini-btn danger" data-del-yac="${esc(id)}:${idx}">Eliminar</button></div><div class="field-row"><div class="field-group"><label>Nombre del Yacimiento</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:name" value="${esc(y.name||'')}" placeholder="Ej. La Cantalera / Las Hoyas / El Castellar"></div><div class="field-group"><label>Localidad / Provincia</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:municipality" value="${esc(y.municipality||'')}" placeholder="Ej. Josa, Teruel / Cuenca"></div></div><div class="field-row"><div class="field-group"><label>Piso / Edad específica</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:level" value="${esc(y.level||'')}" placeholder="Ej. Barremiense inferior"></div><div class="field-group"><label>Litología / Ambiente sedimentario</label><input class="ed-input" data-yac-edit="${esc(id)}:${idx}:facies" value="${esc(y.facies||'')}" placeholder="Ej. Calizas litográficas lacustres"></div></div></div>`).join('')}`;};draw();box.addEventListener('click',e=>{const addBtn=e.target.closest('[data-add-yac]');if(addBtn){const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u){u.yacimientosList=u.yacimientosList||[];u.yacimientosList.push({name:'Nuevo yacimiento',municipality:'',level:'',facies:''});saveS(db);draw();renderCards();}}const delBtn=e.target.closest('[data-del-yac]');if(delBtn){const idx=Number(delBtn.getAttribute('data-del-yac').split(':')[1]);const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u&&Array.isArray(u.yacimientosList)){u.yacimientosList.splice(idx,1);saveS(db);draw();renderCards();}}});box.addEventListener('input',e=>{const inp=e.target.closest('[data-yac-edit]');if(!inp)return;const[,idx,prop]=inp.getAttribute('data-yac-edit').split(':');const db=getS();const u=(db.sites||[]).find(x=>String(x.id)===String(id));if(u&&u.yacimientosList&&u.yacimientosList[Number(idx)]){u.yacimientosList[Number(idx)][prop]=inp.value;saveS(db);renderCards();}});acc.appendChild(box);});};new MutationObserver(()=>{renderCards();patchEditor();}).observe(document.body,{childList:true,subtree:true});renderCards();patchEditor();})();</script><script id="pi-excavations-data" type="application/json">{"hidden":true,"kicker":"⛏️ TRABAJO DE CAMPO Y CAMPAÑAS","title":"Equipos de Excavación y Campañas Paleontológicas","subtitle":"Proyectos de excavación activos, campañas de prospección y equipos abiertos a colaboración científica, técnica o voluntariado.","pos":"bottom","teams":[]}</script><script id="pi-taxon-extra-data" type="application/json">{}</script>
 
 
 
@@ -7778,7 +7804,7 @@
       <button type="button" class="pi-ed-btn purple" id="pi-ed-pub-bar">🌐 Publicar web</button>
       <input type="file" id="pi-ed-xlsx-inp" accept=".xlsx,.xls,.csv" style="display:none;">
       <input type="file" id="pi-ed-mig-inp" accept=".json,.html" style="display:none;">
-    </div><div id="editor-modal" class="open">
+    </div><div id="editor-modal" class="hidden" style="display: none;">
   <div class="pi-ed-box">
     <div class="pi-ed-head">
       <strong style="font-size:15px;color:#fbbf24;">🛠️ Editor Maestro Total · PaleoIberia Database</strong>
@@ -7788,12 +7814,240 @@
         <button type="button" class="pi-ed-btn" id="close-editor-modal-btn">✕ Cerrar</button>
       </div>
     </div>
-    <div id="editor-tabs"><button type="button" class="tab-btn" data-pi-rebuilt-tab="general">🎨 General</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="sites">🗺️ Mapa y Yacimientos</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="taxa">🦖 Taxones</button><button type="button" class="tab-btn active" data-pi-rebuilt-tab="phylo">🌿 Cladograma</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="community">🤝 Colaboradores / Museos / Arte / Excavaciones</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="clauses">⚖️ Cláusulas</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="sections">📑 Apartados</button></div>
-    <div id="editor-modal-body" style="padding:14px;overflow-y:auto;max-height:74vh;">
+    <div id="editor-tabs"><button type="button" class="tab-btn" data-pi-rebuilt-tab="general">🎨 General</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="sites">🗺️ Mapa y Yacimientos</button><button type="button" class="tab-btn active" data-pi-rebuilt-tab="taxa">🦖 Taxones</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="phylo">🌿 Cladograma</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="community">🤝 Colaboradores / Museos / Arte / Excavaciones</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="clauses">⚖️ Cláusulas</button><button type="button" class="tab-btn" data-pi-rebuilt-tab="sections">📑 Apartados</button></div>
+    <div id="editor-modal-body" style="padding:14px;overflow-y:auto;max-height:74vh;" data-pi-rendered="">
+        <datalist id="pi-rb-groups-dl">
+          <option value="Terópodos"></option><option value="Saurópodos"></option><option value="Ornitópodos"></option><option value="Tireóforos"></option><option value="Icnitas"></option><option value="Otros">
+        </option></datalist>
+        <datalist id="pi-rb-periods-dl">
+          <option value="Triásico Superior"></option><option value="Jurásico Inferior"></option><option value="Jurásico Medio"></option><option value="Jurásico Superior"></option><option value="Cretácico Inferior"></option><option value="Cretácico Superior">
+        </option></datalist>
+        <datalist id="pi-rb-countries-dl">
+          <option value="España"></option><option value="Portugal"></option><option value="España / Portugal">
+        </option></datalist>
+        <datalist id="pi-rb-status-dl">
+          <option value="Holotipo Ibérico"></option><option value="Material referido"></option><option value="Icnotaxón"></option><option value="Taxón dudoso (nomen dubium)">
+        </option></datalist>
+
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-          <strong style="color:#fbbf24;font-size:13px;">🌿 Clados y Subclados (0)</strong>
-          <button type="button" class="mini-btn" id="pi-rb-add-root-clade">+ Añadir Clado Raíz</button>
+          <strong style="color:#fbbf24;font-size:13.5px;">🦖 Taxones y Ficha Ampliada (1)</strong>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input class="ed-input" id="pi-rb-taxon-search" value="" placeholder="🔍 Buscar especie, yacimiento, holotipo..." style="width:225px;">
+            <select class="ed-input" id="pi-rb-taxon-group" style="width:160px;">
+              <option value="">Todos los grupos</option>
+              
+            </select>
+            <button type="button" class="mini-btn" id="pi-rb-add-taxon" style="background:#059669;color:#fff;border:none;font-weight:700;">+ Añadir Taxón</button>
+          </div>
         </div>
+        
+          <details class="ed-accordion" data-rb-tx-acc="tx_mxfbyqda_ju8w" style="margin-bottom:9px;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;background:#161513;">
+            <summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <em style="font-style:italic;color:#f5f5f4;">Nuevo taxón ibérico</em>
+                
+              </span>
+              <span style="font-size:11px;color:#a8a29e;">
+                Sin grupo · Sin periodo · España · 🧬 0 datos
+              </span>
+            </summary>
+
+            <div class="ed-accordion-body" style="padding-top:10px;display:flex;flex-direction:column;gap:9px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);">
+                <span style="font-size:11px;color:#a8a29e;">#1 · ID: <code>tx_mxfbyqda_ju8w</code></span>
+                <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="mini-btn" data-rb-tx-up="0" disabled="" title="Subir">↑</button>
+                  <button type="button" class="mini-btn" data-rb-tx-dn="0" disabled="" title="Bajar">↓</button>
+                  <button type="button" class="mini-btn" data-rb-dup-taxon="0" title="Duplicar ficha">📋 Duplicar</button>
+                  <button type="button" class="mini-btn danger" data-rb-del-taxon="0">🗑️ Eliminar</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label>🦖 Nombre científico del taxón</label>
+                  <input class="ed-input" data-rb-tx="0:name" value="Nuevo taxón ibérico" placeholder="Ej. Concavenator corcovatus" data-pi-fallback-tid="tx_mxfbyqda_ju8w">
+                </div>
+                <div class="field-group">
+                  <label>🦴 Grupo / Clado principal</label>
+                  <input class="ed-input" list="pi-rb-groups-dl" data-rb-tx="0:group" value="" placeholder="Ej. Terópodos / Saurópodos / Ornitópodos">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label>⏳ Periodo geológico</label>
+                  <input class="ed-input" list="pi-rb-periods-dl" data-rb-tx="0:period" value="" placeholder="Ej. Cretácico Inferior / Jurásico Superior">
+                </div>
+                <div class="field-group">
+                  <label>🌍 País ibérico (ES / PT)</label>
+                  <input class="ed-input" list="pi-rb-countries-dl" data-rb-tx="0:country" value="España" placeholder="España / Portugal / España / Portugal">
+                </div>
+                <div class="field-group">
+                  <label>🏅 Estatus / Tipo de registro</label>
+                  <input class="ed-input" list="pi-rb-status-dl" data-rb-tx="0:status" value="" placeholder="Ej. Holotipo Ibérico / Material referido">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label>📍 Yacimiento / Localidad</label>
+                  <input class="ed-input" data-rb-tx="0:site" value="" placeholder="Ej. Las Hoyas (La Cierva, Cuenca)">
+                </div>
+                <div class="field-group">
+                  <label>🪨 Formación geológica</label>
+                  <input class="ed-input" data-rb-tx="0:formation" value="" placeholder="Ej. Fm. La Huérguina">
+                </div>
+              </div>
+
+              <div class="field-row" style="align-items:flex-end;">
+                <div class="field-group" style="flex:2;">
+                  <label>🖼️ Ilustración / Reconstrucción o Fósil (URL o Base64)</label>
+                  <input class="ed-input" data-rb-tx="0:imageUrl" value="" placeholder="https://... o sube una imagen al lado">
+                </div>
+                <div class="field-group" style="flex:1;">
+                  <label>Subir imagen local</label>
+                  <input type="file" accept="image/*" data-rb-tx-imgfile="0" style="color:#d6d3d1;font-size:11.5px;">
+                </div>
+              </div>
+
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:4px 2px;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                  <input type="checkbox" data-rb-tx-chk="0:showInMap" checked=""> 🗺️ Mostrar en mapa
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                  <input type="checkbox" data-rb-tx-chk="0:showInCladogram" checked=""> 🌿 Mostrar en cladograma
+                </label>
+              </div>
+
+              
+      <div style="margin-top:8px;padding:12px;border-radius:10px;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.28);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:12.5px;color:#38bdf8;">🧬 Ficha Científica Ampliada (Visible al hacer clic en el taxón)</strong>
+          <button type="button" class="mini-btn" data-rb-tx-add-custom="tx_mxfbyqda_ju8w">+ Campo libre extra</button>
+        </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>✍️ Autoría y año</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:authorYear" value="" placeholder="Ej. Ortega, Escaso &amp; Sanz, 2010">
+            </div>
+            <div class="field-group">
+              <label>📖 Etimología del nombre</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:etymology" value="" placeholder="Ej. Del latín concavus + venator (cazador jorobado)">
+            </div>
+          </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>🌿 Clado menor / Familia</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:subclade" value="" placeholder="Ej. Carcharodontosauridae / Turiasauria">
+            </div>
+            <div class="field-group">
+              <label>⏳ Piso estratigráfico</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:stage" value="" placeholder="Ej. Barremiense inferior / Titoniense">
+            </div>
+          </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>🕰️ Antigüedad estimada (Ma)</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:ageMa" value="" placeholder="Ej. 129,4 – 125,0 Ma">
+            </div>
+            <div class="field-group">
+              <label>🗺️ Región / Provincia / Municipio</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:province" value="" placeholder="Ej. Castilla-La Mancha · Cuenca (La Cierva)">
+            </div>
+          </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>📏 Longitud estimada</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:lengthM" value="" placeholder="Ej. ~6,0 m (adulto)">
+            </div>
+            <div class="field-group">
+              <label>📐 Altura a la cadera / total</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:heightM" value="" placeholder="Ej. ~2,1 m">
+            </div>
+          </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>⚖️ Masa corporal estimada</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:massKg" value="" placeholder="Ej. ~400 kg / 35 t">
+            </div>
+            <div class="field-group">
+              <label>🍖 Dieta / Gremio trófico</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:diet" value="" placeholder="Ej. Carnívoro / Herbívoro ramoneador">
+            </div>
+          </div>
+        
+          <div class="field-row">
+            <div class="field-group">
+              <label>🦶 Locomoción / Postura</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:locomotion" value="" placeholder="Ej. Bípedo obligado / Cuadrúpedo graviportal">
+            </div>
+            <div class="field-group">
+              <label>🏷️ Sigla del Holotipo / Ejemplar</label>
+              <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:holotypeCode" value="" placeholder="Ej. MCCM-LH 6666 / CPT-1280">
+            </div>
+          </div>
+        
+          <div class="field-group">
+            <label>🏛️ Museo / Colección depositaria</label>
+            <input class="ed-input" data-rb-tx-ex="tx_mxfbyqda_ju8w:repository" value="" placeholder="Ej. MUPA (Cuenca) / Dinópolis (Teruel)">
+          </div>
+        
+          <div class="field-group">
+            <label>🌴 Paleoambiente y Tafonomía</label>
+            <textarea class="ed-textarea" style="min-height:52px;" data-rb-tx-ex="tx_mxfbyqda_ju8w:paleoenv" placeholder="Ej. Humedal carbonatado subtropical, articulado"></textarea>
+          </div>
+        
+          <div class="field-group">
+            <label>🦴 Rasgos diagnósticos y Anatomía</label>
+            <textarea class="ed-textarea" style="min-height:52px;" data-rb-tx-ex="tx_mxfbyqda_ju8w:anatomy" placeholder="Ej. Cresta neural lumbar elevada y posibles papilas ulnares..."></textarea>
+          </div>
+        
+          <div class="field-group">
+            <label>🧬 Paleobiología y Curiosidades</label>
+            <textarea class="ed-textarea" style="min-height:52px;" data-rb-tx-ex="tx_mxfbyqda_ju8w:paleobio" placeholder="Ej. Ontogenia, paleopatologías, icnitas asociadas..."></textarea>
+          </div>
+        
+          <div class="field-group">
+            <label>📚 Referencia bibliográfica / DOI</label>
+            <textarea class="ed-textarea" style="min-height:52px;" data-rb-tx-ex="tx_mxfbyqda_ju8w:bibliography" placeholder="Ej. Ortega et al. (2010), Nature 467: 203–206"></textarea>
+          </div>
+        
+        
+      </div>
+    
+            <div data-pi-tx-extra="1" class="pi-tx-extra-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:12.5px;color:#38bdf8;">🧬 Ficha Científica Ampliada (17 campos + extras para el visitante)</strong>
+            <button type="button" class="mini-btn" data-tx-add-custom="tx_mxfbyqda_ju8w">+ Campo libre extra</button>
+          </div>
+          <div class="field-row">
+              <div class="field-group"><label>✍️ Autoría y año</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:authorYear" value="" placeholder="Ej. Ortega, Escaso &amp; Sanz, 2010"></div>
+              <div class="field-group"><label>📖 Etimología del nombre</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:etymology" value="" placeholder="Ej. Del latín concavus + venator (cazador jorobado)"></div>
+            </div><div class="field-row">
+              <div class="field-group"><label>🌿 Clado menor / Familia</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:subclade" value="" placeholder="Ej. Carcharodontosauridae / Turiasauria"></div>
+              <div class="field-group"><label>⏳ Piso estratigráfico</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:stage" value="" placeholder="Ej. Barremiense inferior / Titoniense"></div>
+            </div><div class="field-row">
+              <div class="field-group"><label>🕰️ Antigüedad estimada (Ma)</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:ageMa" value="" placeholder="Ej. 129,4 – 125,0 Ma"></div>
+              <div class="field-group"><label>🗺️ Región / Provincia / Municipio</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:province" value="" placeholder="Ej. Castilla-La Mancha · Cuenca (La Cierva)"></div>
+            </div><div class="field-row">
+              <div class="field-group"><label>📏 Longitud estimada</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:lengthM" value="" placeholder="Ej. ~6,0 m (adulto)"></div>
+              <div class="field-group"><label>📐 Altura a la cadera / total</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:heightM" value="" placeholder="Ej. ~2,1 m"></div>
+            </div><div class="field-row">
+              <div class="field-group"><label>⚖️ Masa corporal estimada</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:massKg" value="" placeholder="Ej. ~400 kg / 35 t"></div>
+              <div class="field-group"><label>🍖 Dieta / Gremio trófico</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:diet" value="" placeholder="Ej. Carnívoro / Herbívoro ramoneador"></div>
+            </div><div class="field-row">
+              <div class="field-group"><label>🦶 Locomoción / Postura</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:locomotion" value="" placeholder="Ej. Bípedo obligado / Cuadrúpedo graviportal"></div>
+              <div class="field-group"><label>🏷️ Sigla del Holotipo / Ejemplar</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:holotypeCode" value="" placeholder="Ej. MCCM-LH 6666 / CPT-1280"></div>
+            </div><div class="field-group"><label>🏛️ Museo / Colección depositaria</label><input class="ed-input" data-tx-ex="tx_mxfbyqda_ju8w:repository" value="" placeholder="Ej. MUPA (Cuenca) / Dinópolis (Teruel)"></div><div class="field-group"><label>🌴 Paleoambiente y Tafonomía</label><textarea class="ed-textarea" style="min-height:54px;" data-tx-ex="tx_mxfbyqda_ju8w:paleoenv" placeholder="Ej. Humedal carbonatado subtropical, articulado..."></textarea></div><div class="field-group"><label>🦴 Rasgos diagnósticos y Anatomía</label><textarea class="ed-textarea" style="min-height:54px;" data-tx-ex="tx_mxfbyqda_ju8w:anatomy" placeholder="Ej. Cresta neural lumbar elevada y posibles papilas ulnares..."></textarea></div><div class="field-group"><label>🧬 Paleobiología y Curiosidades</label><textarea class="ed-textarea" style="min-height:54px;" data-tx-ex="tx_mxfbyqda_ju8w:paleobio" placeholder="Ej. Ontogenia, paleopatologías, icnitas asociadas..."></textarea></div><div class="field-group"><label>📚 Referencia bibliográfica / DOI</label><textarea class="ed-textarea" style="min-height:54px;" data-tx-ex="tx_mxfbyqda_ju8w:bibliography" placeholder="Ej. Ortega et al. (2010), Nature 467: 203–206"></textarea></div>
+          
+        </div></div>
+          </details>
         
       </div>
   </div>
@@ -8405,12 +8659,708 @@
     return origFetch.apply(this, [input, init]);
   };
 })();
-/* PI_PHYLO_UNIFIED_END */</script[^></script[^></script[^><div id="pi-github-pill" style="position: fixed; top: 10px; right: 12px; z-index: 99999; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: rgb(28, 25, 23); border: 1px solid rgb(87, 83, 78); padding: 6px 10px; border-radius: 999px; box-shadow: rgba(0, 0, 0, 0.75) 0px 8px 25px; font-size: 12px; color: rgb(231, 229, 228);">
-      <span id="pi-gh-status" style="font-weight:600;color:#34d399;">🟢 Listo</span>
+/* PI_PHYLO_UNIFIED_END */</script[^></script[^></script[^>`;
+
+  const b64DecodeUtf8 = (b64) =&gt; {
+    const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i &lt; bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  };
+
+  const b64EncodeUtf8 = (str) =&gt; {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i &lt; bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+
+  const prevFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    try {
+      const url = typeof input === 'string' ? input : (input?.url || '');
+      if (init &amp;&amp; String(init.method || '').toUpperCase() === 'PUT' &amp;&amp; /api\.github\.com\/repos\/.*\/contents\/index\.html(\?|$)/i.test(url) &amp;&amp; typeof init.body === 'string') {
+        const payload = JSON.parse(init.body);
+        if (payload &amp;&amp; payload.content) {
+          let rawHtml = b64DecodeUtf8(payload.content);
+          rawHtml = rawHtml.replace(/<script[^>]*id=["']pi-visitor-map-restore["'][^&gt;]*&gt;[\s\S]*?&lt;\/script&gt;/gi, '');
+          rawHtml = rawHtml.includes('') ? rawHtml.replace('', visitorMapScript + '\n') : (rawHtml + '\n' + visitorMapScript);
+          payload.content = b64EncodeUtf8(rawHtml);
+          init = Object.assign({}, init, { body: JSON.stringify(payload) });
+        }
+      }
+    } catch (_) {}
+    return prevFetch.apply(this, [input, init]);
+  };
+})();
+/* PI_PHYLO_UNIFIED_START */
+;(()=&gt;{
+  if(window._piPhyloUnifiedV5) return;
+  window._piPhyloUnifiedV5 = true;
+
+  const DB_KEY = 'paleoiberia_db_state_v7';
+  const AS_KEY = 'pi_full_autosave_v1';
+
+  const isDefaultTemplateNodes = (arr) =&gt; {
+    if (!Array.isArray(arr) || !arr.length) return false;
+    const names = arr.map(n =&gt; String(n?.name || n?.label || n?.id || '').toUpperCase());
+    return names.includes('TURIASAURIA') &amp;&amp; names.includes('STEGOSAURIDAE') &amp;&amp; names.includes('THYREOPHORA');
+  };
+
+  const getNormalizedDb = () =&gt; {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (!raw) return null;
+      const db = JSON.parse(raw);
+      if (!db || typeof db !== 'object') return null;
+
+      let nodes = Array.isArray(db?.phylo?.nodes) ? db.phylo.nodes
+                : Array.isArray(db?.phylo) ? db.phylo
+                : Array.isArray(db?.phyloNodes) ? db.phyloNodes : [];
+
+      if (isDefaultTemplateNodes(nodes)) nodes = [];
+
+      db.phyloCustomized = true;
+      db.phyloNodes = nodes;
+      if (db.phylo &amp;&amp; typeof db.phylo === 'object' &amp;&amp; !Array.isArray(db.phylo)) {
+        db.phylo.nodes = nodes;
+        db.phylo.customized = true;
+      } else {
+        db.phylo = { nodes, customized: true };
+      }
+      return db;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const persistCleanPhylo = () =&gt; {
+    const db = getNormalizedDb();
+    if (!db) return db;
+    try {
+      const str = JSON.stringify(db);
+      localStorage.setItem(DB_KEY, str);
+      const initEl = document.getElementById('paleoiberia-initial-data');
+      if (initEl) initEl.textContent = str;
+
+      const asRaw = localStorage.getItem(AS_KEY);
+      if (asRaw) {
+        const asObj = JSON.parse(asRaw);
+        if (asObj &amp;&amp; typeof asObj === 'object') {
+          asObj.ts = Date.now() + 60000;
+          if (!asObj.ls) asObj.ls = {};
+          asObj.ls[DB_KEY] = str;
+          if (!asObj.scripts) asObj.scripts = {};
+          asObj.scripts['paleoiberia-initial-data'] = str;
+          localStorage.setItem(AS_KEY, JSON.stringify(asObj));
+        }
+      }
+    } catch (_) {}
+    return db;
+  };
+
+  // Ocultar la caja negra superior del SVG cuando aún no hay cladograma creado (en editor y en visitante)
+  const applyEmptyPhyloLayout = (isVisitor = false) =&gt; {
+    try {
+      const db = isVisitor
+        ? JSON.parse(document.getElementById('paleoiberia-initial-data')?.textContent || '{}')
+        : (getNormalizedDb() || {});
+      const nodes = Array.isArray(db?.phylo?.nodes) ? db.phylo.nodes
+                  : Array.isArray(db?.phylo) ? db.phylo
+                  : Array.isArray(db?.phyloNodes) ? db.phyloNodes : [];
+
+      if (nodes.length &gt; 0 &amp;&amp; !isDefaultTemplateNodes(nodes)) return;
+
+      const sec = document.getElementById('filogenia');
+      if (!sec) return;
+
+      sec.querySelectorAll('svg').forEach(svg =&gt; {
+        if (svg.closest('button')) return;
+        let box = svg.parentElement;
+        while (box &amp;&amp; box !== sec &amp;&amp; !box.querySelector('select, input, table')) {
+          if (box.parentElement === sec || box.classList.contains('overflow-x-auto') || (box.getAttribute('style') || '').includes('overflow')) {
+            box.style.setProperty('display', 'none', 'important');
+            break;
+          }
+          box = box.parentElement;
+        }
+        svg.style.setProperty('display', 'none', 'important');
+      });
+
+      if (isVisitor) {
+        sec.querySelectorAll('p, div, span').forEach(n =&gt; {
+          if (n.children.length === 0 &amp;&amp; /Editar TODO.*Cladograma/i.test(n.textContent || '')) {
+            n.textContent = 'Cladograma en actualización — Próximamente se incorporarán las ramas filogenéticas ibéricas.';
+            n.style.textAlign = 'center';
+          }
+        });
+      }
+    } catch (_) {}
+  };
+
+  const bootEditorPhylo = () =&gt; {
+    persistCleanPhylo();
+    applyEmptyPhyloLayout(false);
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootEditorPhylo);
+  else bootEditorPhylo();
+  setTimeout(bootEditorPhylo, 200);
+  setTimeout(bootEditorPhylo, 800);
+  new MutationObserver(() =&gt; applyEmptyPhyloLayout(false)).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Inyectar la misma protección en index.html y datos.json al pulsar Publicar web
+  const visitorGuardScript = ``;
+
+  const b64DecodeUtf8 = (b64) =&gt; {
+    const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i &lt; bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  };
+
+  const b64EncodeUtf8 = (str) =&gt; {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i &lt; bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    try {
+      const url = typeof input === 'string' ? input : (input?.url || '');
+      if (init &amp;&amp; String(init.method || '').toUpperCase() === 'PUT' &amp;&amp; url.includes('api.github.com/repos/')) {
+        const db = persistCleanPhylo();
+        if (db &amp;&amp; /\/contents\/index\.html(\?|$)/i.test(url) &amp;&amp; typeof init.body === 'string') {
+          const payload = JSON.parse(init.body);
+          if (payload &amp;&amp; payload.content) {
+            let rawHtml = b64DecodeUtf8(payload.content);
+            const jsonStr = JSON.stringify(db);
+            rawHtml = rawHtml.replace(
+              /(<script[^>]*id=["']paleoiberia-initial-data["'][^&gt;]*&gt;)[\s\S]*?(&lt;\/script&gt;)/i,
+              (_, openTag, closeTag) =&gt; openTag + jsonStr + closeTag
+            );
+            rawHtml = rawHtml.replace(/<script[^>]*id=["']pi-visitor-phylo-guard["'][^&gt;]*&gt;[\s\S]*?&lt;\/script&gt;/gi, '');
+            rawHtml = rawHtml.includes('') ? rawHtml.replace('', visitorGuardScript + '\n') : (rawHtml + '\n' + visitorGuardScript);
+            payload.content = b64EncodeUtf8(rawHtml);
+            init = Object.assign({}, init, { body: JSON.stringify(payload) });
+          }
+        } else if (db &amp;&amp; /\/contents\/datos\.json(\?|$)/i.test(url) &amp;&amp; typeof init.body === 'string') {
+          const payload = JSON.parse(init.body);
+          if (payload &amp;&amp; payload.content) {
+            payload.content = b64EncodeUtf8(JSON.stringify(db, null, 2));
+            init = Object.assign({}, init, { body: JSON.stringify(payload) });
+          }
+        }
+      }
+    } catch (_) {}
+    return origFetch.apply(this, [input, init]);
+  };
+})();
+/* PI_PHYLO_UNIFIED_END */
+/* PI_FULL_TABS_RECOVERY_START */
+;(()=&gt;{
+  if(window._piFullTabsRecoveryV1) return;
+  window._piFullTabsRecoveryV1 = true;
+
+  const DB_KEY = 'paleoiberia_db_state_v7';
+  const esc = v =&gt; String(v ?? '').replace(/&amp;/g,'&amp;').replace(//g,'&gt;').replace(/"/g,'"');
+
+  const getDb = () =&gt; {
+    try { return JSON.parse(localStorage.getItem(DB_KEY) || '{}'); } catch (_) { return {}; }
+  };
+  const saveDb = (db) =&gt; {
+    const str = JSON.stringify(db);
+    localStorage.setItem(DB_KEY, str);
+    const el = document.getElementById('paleoiberia-initial-data');
+    if (el) el.textContent = str;
+    window.dispatchEvent(new Event('storage'));
+  };
+
+  const DEFAULT_CLAUSES = [
+    { id: 'c1', title: 'Naturaleza del Proyecto', subtitle: 'Divulgación independiente y deslinde institucional', text: 'El PaleoMapa Virtual de la Península Ibérica (P.M.V.P.I.) es una iniciativa de divulgación científica independiente creada por PaleoIberia desde un enfoque autodidacta, sin vinculación orgánica con grupos académicos homónimos.' },
+    { id: 'c2', title: 'Rigor y Revisión Taxonómica', subtitle: 'Trazabilidad bibliográfica y actualización continua', text: 'Los registros taxonómicos e icnotaxonómicos proceden de literatura científica revisada por pares, tesis doctorales y catálogos de colecciones públicas, sujetos a revisión constante conforme avanzan las publicaciones.' },
+    { id: 'c3', title: 'Derechos de Autoría y Paleoarte', subtitle: 'Respeto a la propiedad intelectual de autores e ilustradores', text: 'Las reconstrucciones paleobiológicas, fotografías y obras incluidas mantienen la titularidad de sus respectivos autores, quedando prohibida su reproducción comercial sin autorización expresa.' },
+    { id: 'c4', title: 'Protección del Patrimonio Paleontológico', subtitle: 'Conservación legal de yacimientos en España y Portugal', text: 'Los fósiles y yacimientos ibéricos están protegidos por la legislación de Patrimonio Histórico y Cultural. No se difunden coordenadas exactas de afloramientos vulnerables ni se tolera el expolio o comercio ilícito de ejemplares.' },
+    { id: 'c5', title: 'Privacidad y Uso Abierto', subtitle: 'Acceso libre sin rastreo publicitario', text: 'Esta plataforma es de consulta pública y gratuita, sin cookies de seguimiento comercial ni cesión de datos personales a terceros.' },
+    { id: 'c6', title: 'Reciprocidad y Entorno Constructivo', subtitle: 'Marco de cooperación de buena fe, respeto institucional y admisión de colaboradores', text: 'La acreditación como colaborador o entidad vinculada al PaleoMapa Virtual de la Península Ibérica (P.M.V.P.I.) se fundamenta en la cooperación de buena fe y el respeto mutuo. La participación queda reservada a personas, grupos e instituciones que mantengan una actitud constructiva y libre de hostilidad hacia PaleoIberia, su equipo y el resto de colaboradores. La coordinación se reserva el derecho de admisión y podrá retirar la acreditación o desvincular perfiles ante conductas de acoso, difamación o descrédito manifiesto hacia el proyecto.' },
+    { id: 'c7', title: 'Inclusión, Diversidad y Respeto LGTBIQ+', subtitle: 'Compromiso con un entorno divulgativo y científico libre de discriminación y transfobia', text: 'PaleoIberia promueve una ciencia y una divulgación abiertas, seguras y libres de discriminación. Es requisito indispensable para cualquier colaborador, museo o paleoartista acreditado mantener el respeto activo hacia la diversidad afectivo-sexual y de género. Se aplica tolerancia cero ante cualquier discurso de odio, discriminación, acoso o menosprecio hacia el colectivo LGTBIQ+, y de manera expresa hacia las personas trans, conllevando su incumplimiento la exclusión inmediata o la revocación de cualquier distintivo en la plataforma.' }
+  ];
+
+  // --- GENERADOR DE INSIGNIA OFICIAL PNG / SVG ---
+  window.piDownloadBadge = (name, category, code, fmt = 'png') =&gt; {
+    const safeName = String(name || 'Colaborador P.M.V.P.I.').slice(0, 44);
+    const safeCat = String(category || 'Socio Acreditado').toUpperCase();
+    const safeCode = String(code || 'PMVPI-VERIFIED').toUpperCase();
+    const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171412"></stop><stop offset="100%" stop-color="#26201a"></stop></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"></stop><stop offset="50%" stop-color="#fde68a"></stop><stop offset="100%" stop-color="#d97706"></stop></linearGradient>
+      </defs>
+      <rect x="4" y="4" width="752" height="232" rx="22" fill="url(#bg)" stroke="url(#gold)" stroke-width="4"></rect>
+      <circle cx="110" cy="120" r="64" fill="rgba(245,158,11,0.12)" stroke="url(#gold)" stroke-width="3"></circle>
+      <text x="110" y="136" text-anchor="middle" font-size="54" fill="#fbbf24">🏅</text>
+      <text x="205" y="64" font-family="system-ui,sans-serif" font-size="16" font-weight="800" fill="#fbbf24" letter-spacing="2">SOCIO ACREDITADO · P.M.V.P.I.</text>
+      <text x="205" y="112" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#fafaf9">${esc(safeName)}</text>
+      <text x="205" y="148" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#d6d3d1">${esc(safeCat)} · PaleoMapa Virtual de la Península Ibérica</text>
+      <rect x="205" y="170" width="230" height="32" rx="8" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1"></rect>
+      <text x="320" y="191" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fde68a">ID: ${esc(safeCode)}</text>
+    </svg>`;
+    if (fmt === 'svg') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+      a.download = `Insignia-PMVPI-${safeCode}.svg`;
+      a.click();
+      return;
+    }
+    const img = new Image();
+    img.onload = () =&gt; {
+      const c = document.createElement('canvas');
+      c.width = 1520; c.height = 480;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1520, 480);
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `Insignia-PMVPI-${safeCode}.png`;
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+  };
+
+  let activeCollabSub = 'perfiles';
+
+  const renderEnhancedEditorTab = () =&gt; {
+    const body = document.getElementById('editor-modal-body');
+    if (!body) return;
+    const activeTabBtn = document.querySelector('#editor-tabs .tab-btn.active, #editor-tabs button.active');
+    const tabTxt = (activeTabBtn?.textContent || '').toLowerCase();
+
+    // 1. PESTAÑA COLABORADORES (5 subpestañas completas)
+    if (tabTxt.includes('colaborador')) {
+      if (body.dataset.piRendered === 'collab-' + activeCollabSub) return;
+      body.dataset.piRendered = 'collab-' + activeCollabSub;
+      const db = getDb();
+      db.collaborators = Array.isArray(db.collaborators) ? db.collaborators : [];
+      db.museums = Array.isArray(db.museums) ? db.museums : [];
+      db.sciencePosts = Array.isArray(db.sciencePosts) ? db.sciencePosts : [];
+      db.paleoart = Array.isArray(db.paleoart) ? db.paleoart : [];
+      db.excavations = Array.isArray(db.excavations) ? db.excavations : [];
+
+      const subTabs = [
+        ['perfiles', `👤 Perfiles y Llaves (${db.collaborators.length})`],
+        ['museos', `🏛️ Museos (${db.museums.length})`],
+        ['ciencia', `📄 Ciencia Joven (${db.sciencePosts.length})`],
+        ['paleoarte', `🎨 Paleoarte (${db.paleoart.length})`],
+        ['excavaciones', `⛏️ Excavaciones (${db.excavations.length})`]
+      ];
+
+      let contentHtml = '';
+      if (activeCollabSub === 'perfiles') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <strong style="color:#fbbf24;">🤝 Perfiles Acreditados, Llaves SHA-256 y Dossier</strong>
+            <button type="button" class="mini-btn" id="pi-add-collab-btn">+ Añadir Colaborador</button>
+          </div>
+          ${db.collaborators.map((c, idx) =&gt; `
+            <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.03);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                <strong>#${idx+1} · ${esc(c.name || 'Nuevo colaborador')}</strong>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+                    <input type="checkbox" data-col-chk="${idx}" ${c.accredited="" ?="" 'checked'="" :="" ''}=""> 🏅 Socio Acreditado
+                  </label>
+                  <button type="button" class="mini-btn" onclick="window.piDownloadBadge('${esc(c.name)}','${esc(c.category)}','${esc(c.badgeCode || ('PMVPI-'+(idx+1)))}','png')">PNG</button>
+                  <button type="button" class="mini-btn" onclick="window.piDownloadBadge('${esc(c.name)}','${esc(c.category)}','${esc(c.badgeCode || ('PMVPI-'+(idx+1)))}','svg')">SVG</button>
+                  <button type="button" class="mini-btn danger" data-col-del="${idx}">🗑️</button>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Nombre / Entidad</label><input class="ed-input" data-col-f="${idx}:name" value="${esc(c.name || '')}"></div>
+                <div class="field-group"><label>Categoría</label>
+                  <select class="ed-input" data-col-f="${idx}:category">
+                    ${['Paleontólogos','Paleoartistas','Divulgadores','Museos y Equipos'].map(opt =&gt; `<option value="${opt}" ${c.category="==opt?'selected':''}">${opt}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Afiliación / Institución</label><input class="ed-input" data-col-f="${idx}:affiliation" value="${esc(c.affiliation || '')}"></div>
+                <div class="field-group"><label>Especialidad / País (ES / PT)</label><input class="ed-input" data-col-f="${idx}:specialty" value="${esc(c.specialty || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Enlace Web / ORCID / Portfolio</label><input class="ed-input" data-col-f="${idx}:url" value="${esc(c.url || '')}"></div>
+                <div class="field-group"><label>Código Acreditación / Llave Privada</label><input class="ed-input" data-col-f="${idx}:badgeCode" value="${esc(c.badgeCode || ('PMVPI-' + String(idx+1).padStart(3,'0')))}"></div>
+              </div>
+              <div class="field-group"><label>Biografía / Descripción</label><textarea class="ed-textarea" style="min-height:48px;" data-col-f="${idx}:bio">${esc(c.bio || '')}</textarea></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (activeCollabSub === 'museos') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#fbbf24;">🏛️ Museos, Centros y Colecciones (Cruce automático con catálogo)</strong>
+            <button type="button" class="mini-btn" id="pi-add-mus-btn">+ Añadir Museo</button>
+          </div>
+          ${db.museums.map((m, idx) =&gt; `
+            <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${esc(m.name || 'Nuevo Museo')}</strong><button type="button" class="mini-btn danger" data-mus-del="${idx}">🗑️</button></div>
+              <div class="field-row">
+                <div class="field-group"><label>Nombre del Museo / Colección</label><input class="ed-input" data-mus-f="${idx}:name" value="${esc(m.name || '')}"></div>
+                <div class="field-group"><label>Localidad / Provincia / País</label><input class="ed-input" data-mus-f="${idx}:location" value="${esc(m.location || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Palabras clave cruce (ej. Las Hoyas, Cuenca, Lourinhã)</label><input class="ed-input" data-mus-f="${idx}:keywords" value="${esc(m.keywords || '')}"></div>
+                <div class="field-group"><label>Enlace Web Oficial</label><input class="ed-input" data-mus-f="${idx}:url" value="${esc(m.url || '')}"></div>
+              </div>
+              <div class="field-group"><label>Descripción</label><textarea class="ed-textarea" style="min-height:46px;" data-mus-f="${idx}:description">${esc(m.description || '')}</textarea></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (activeCollabSub === 'ciencia') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#fbbf24;">📄 Publicaciones Recientes y Ciencia Joven</strong>
+            <button type="button" class="mini-btn" id="pi-add-sci-btn">+ Añadir Publicación</button>
+          </div>
+          ${db.sciencePosts.map((s, idx) =&gt; `
+            <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${esc(s.title || 'Nueva Publicación')}</strong><button type="button" class="mini-btn danger" data-sci-del="${idx}">🗑️</button></div>
+              <div class="field-row">
+                <div class="field-group"><label>Título del estudio / tesis</label><input class="ed-input" data-sci-f="${idx}:title" value="${esc(s.title || '')}"></div>
+                <div class="field-group"><label>Autores y Año</label><input class="ed-input" data-sci-f="${idx}:authors" value="${esc(s.authors || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Enlace DOI / Repositorio</label><input class="ed-input" data-sci-f="${idx}:doi" value="${esc(s.doi || '')}"></div>
+                <div class="field-group"><label>Taxón vinculado</label><input class="ed-input" data-sci-f="${idx}:taxon" value="${esc(s.taxon || '')}"></div>
+              </div>
+              <div class="field-group"><label>Resumen breve</label><textarea class="ed-textarea" style="min-height:46px;" data-sci-f="${idx}:summary">${esc(s.summary || '')}</textarea></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (activeCollabSub === 'paleoarte') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#fbbf24;">🎨 Galería de Paleoarte Acreditado</strong>
+            <button type="button" class="mini-btn" id="pi-add-art-btn">+ Añadir Obra</button>
+          </div>
+          ${db.paleoart.map((p, idx) =&gt; `
+            <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${esc(p.title || 'Nueva Obra')}</strong><button type="button" class="mini-btn danger" data-art-del="${idx}">🗑️</button></div>
+              <div class="field-row">
+                <div class="field-group"><label>Título de la obra</label><input class="ed-input" data-art-f="${idx}:title" value="${esc(p.title || '')}"></div>
+                <div class="field-group"><label>Especie ibérica reconstruida</label><input class="ed-input" data-art-f="${idx}:species" value="${esc(p.species || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Paleoartista / Autoría</label><input class="ed-input" data-art-f="${idx}:author" value="${esc(p.author || '')}"></div>
+                <div class="field-group"><label>URL Imagen o DataURL</label><input class="ed-input" data-art-f="${idx}:imageUrl" value="${esc(p.imageUrl || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Técnica y Año</label><input class="ed-input" data-art-f="${idx}:technique" value="${esc(p.technique || '')}"></div>
+                <div class="field-group"><label>Enlace Portfolio / Redes</label><input class="ed-input" data-art-f="${idx}:portfolioUrl" value="${esc(p.portfolioUrl || '')}"></div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#fbbf24;">⛏️ Equipos de Excavación y Campañas</strong>
+            <button type="button" class="mini-btn" id="pi-add-exc-btn">+ Añadir Campaña</button>
+          </div>
+          ${db.excavations.map((ex, idx) =&gt; `
+            <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${esc(ex.title || 'Nueva Campaña')}</strong><button type="button" class="mini-btn danger" data-exc-del="${idx}">🗑️</button></div>
+              <div class="field-row">
+                <div class="field-group"><label>Proyecto / Yacimiento</label><input class="ed-input" data-exc-f="${idx}:title" value="${esc(ex.title || '')}"></div>
+                <div class="field-group"><label>Dirección Científica / Equipo</label><input class="ed-input" data-exc-f="${idx}:team" value="${esc(ex.team || '')}"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Fechas / Estado</label><input class="ed-input" data-exc-f="${idx}:dates" value="${esc(ex.dates || '')}"></div>
+                <div class="field-group"><label>Contacto / Enlace</label><input class="ed-input" data-exc-f="${idx}:contact" value="${esc(ex.contact || '')}"></div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      body.innerHTML = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12);">
+          ${subTabs.map(([id, lbl]) =&gt; `<button type="button" class="mini-btn" data-sub-col="${id}" style="${activeCollabSub===id?'background:#d97706;color:#fff;border-color:#f59e0b;':''}">${lbl}</button>`).join('')}
+        </div>
+        ${contentHtml}
+      `;
+
+      body.querySelectorAll('[data-sub-col]').forEach(b =&gt; b.onclick = () =&gt; { activeCollabSub = b.dataset.subCol; body.dataset.piRendered = ''; renderEnhancedEditorTab(); });
+      const addCol = body.querySelector('#pi-add-collab-btn'); if (addCol) addCol.onclick = () =&gt; { const d = getDb(); d.collaborators = d.collaborators||[]; d.collaborators.push({ name:'', category:'Paleontólogos', affiliation:'', specialty:'', url:'', accredited:true, badgeCode:'PMVPI-'+(d.collaborators.length+1) }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      const addMus = body.querySelector('#pi-add-mus-btn'); if (addMus) addMus.onclick = () =&gt; { const d = getDb(); d.museums = d.museums||[]; d.museums.push({ name:'', location:'', keywords:'', url:'', description:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      const addSci = body.querySelector('#pi-add-sci-btn'); if (addSci) addSci.onclick = () =&gt; { const d = getDb(); d.sciencePosts = d.sciencePosts||[]; d.sciencePosts.push({ title:'', authors:'', doi:'', taxon:'', summary:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      const addArt = body.querySelector('#pi-add-art-btn'); if (addArt) addArt.onclick = () =&gt; { const d = getDb(); d.paleoart = d.paleoart||[]; d.paleoart.push({ title:'', species:'', author:'', imageUrl:'', technique:'', portfolioUrl:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      const addExc = body.querySelector('#pi-add-exc-btn'); if (addExc) addExc.onclick = () =&gt; { const d = getDb(); d.excavations = d.excavations||[]; d.excavations.push({ title:'', team:'', dates:'', contact:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+
+      body.oninput = (e) =&gt; {
+        const d = getDb();
+        const bindMap = [['data-col-f','collaborators'],['data-mus-f','museums'],['data-sci-f','sciencePosts'],['data-art-f','paleoart'],['data-exc-f','excavations']];
+        for (const [attr, arrKey] of bindMap) {
+          const el = e.target.closest(`[${attr}]`);
+          if (el) {
+            const [i, k] = el.getAttribute(attr).split(':');
+            if (d[arrKey]?.[+i]) { d[arrKey][+i][k] = el.value; saveDb(d); }
+            return;
+          }
+        }
+      };
+      body.onchange = (e) =&gt; {
+        const chk = e.target.closest('[data-col-chk]');
+        if (chk) { const d = getDb(); if (d.collaborators?.[+chk.dataset.colChk]) { d.collaborators[+chk.dataset.colChk].accredited = chk.checked; saveDb(d); } }
+      };
+      body.onclick = (e) =&gt; {
+        const d = getDb();
+        const delMap = [['data-col-del','collaborators'],['data-mus-del','museums'],['data-sci-del','sciencePosts'],['data-art-del','paleoart'],['data-exc-del','excavations']];
+        for (const [attr, arrKey] of delMap) {
+          const btn = e.target.closest(`[${attr}]`);
+          if (btn) { d[arrKey].splice(+btn.getAttribute(attr), 1); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); return; }
+        }
+      };
+      return;
+    }
+
+    // 2. PESTAÑA CLÁUSULAS (Las 7 cláusulas completas editables)
+    if (tabTxt.includes('cláusula') || tabTxt.includes('clausula')) {
+      if (body.dataset.piRendered === 'clauses') return;
+      body.dataset.piRendered = 'clauses';
+      const db = getDb();
+      if (!Array.isArray(db.clauses) || db.clauses.length &lt; 7) {
+        const existing = Array.isArray(db.clauses) ? db.clauses : [];
+        db.clauses = DEFAULT_CLAUSES.map((def, idx) =&gt; existing[idx] &amp;&amp; existing[idx].title ? existing[idx] : def);
+        saveDb(db);
+      }
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:#fbbf24;">⚖️ Cláusulas de Divulgación, Patrimonio e Inclusión (${db.clauses.length})</strong>
+          <button type="button" class="mini-btn" id="pi-add-clause-btn">+ Añadir Cláusula</button>
+        </div>
+        ${db.clauses.map((cl, idx) =&gt; `
+          <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.03);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Cláusula #${idx+1} · ${esc(cl.title || '')}</strong>
+              <button type="button" class="mini-btn danger" data-cl-del="${idx}">🗑️</button>
+            </div>
+            <div class="field-row">
+              <div class="field-group"><label>Título</label><input class="ed-input" data-cl-f="${idx}:title" value="${esc(cl.title || '')}"></div>
+              <div class="field-group"><label>Subtítulo</label><input class="ed-input" data-cl-f="${idx}:subtitle" value="${esc(cl.subtitle || '')}"></div>
+            </div>
+            <div class="field-group"><label>Texto completo</label><textarea class="ed-textarea" style="min-height:68px;" data-cl-f="${idx}:text">${esc(cl.text || '')}</textarea></div>
+          </div>
+        `).join('')}
+      `;
+      body.querySelector('#pi-add-clause-btn').onclick = () =&gt; { const d = getDb(); d.clauses.push({ title:'Nueva Cláusula', subtitle:'', text:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      body.oninput = (e) =&gt; { const inp = e.target.closest('[data-cl-f]'); if (inp) { const [i, k] = inp.getAttribute('data-cl-f').split(':'); const d = getDb(); if (d.clauses?.[+i]) { d.clauses[+i][k] = inp.value; saveDb(d); } } };
+      body.onclick = (e) =&gt; { const del = e.target.closest('[data-cl-del]'); if (del) { const d = getDb(); d.clauses.splice(+del.dataset.clDel, 1); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); } };
+      return;
+    }
+
+    // 3. PESTAÑA APARTADOS (Visibilidad, orden y apartados personalizados con tarjetas)
+    if (tabTxt.includes('apartado')) {
+      if (body.dataset.piRendered === 'sections') return;
+      body.dataset.piRendered = 'sections';
+      const db = getDb();
+      db.sectionVisibility = db.sectionVisibility || { mapa: true, filogenia: true, catalogo: true, colaboradores: true, clausulas: true };
+      db.customSections = Array.isArray(db.customSections) ? db.customSections : [];
+      const coreSecs = [
+        ['mapa', '🗺️ Mapa Interactivo de Yacimientos'],
+        ['filogenia', '🌿 Filogenia y Escala Geológica'],
+        ['catalogo', '🦴 Catálogo Taxonómico e Icnotaxonómico'],
+        ['colaboradores', '🤝 Red de Colaboradores e Instituciones'],
+        ['clausulas', '⚖️ Cláusulas Legales y Éticas']
+      ];
+      body.innerHTML = `
+        <div style="margin-bottom:14px;">
+          <strong style="color:#fbbf24;display:block;margin-bottom:8px;">👁️ Visibilidad de Secciones Principales</strong>
+          ${coreSecs.map(([sid, slbl]) =&gt; `
+            <label style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px;margin-bottom:6px;cursor:pointer;">
+              <span>${slbl}</span>
+              <input type="checkbox" data-sec-vis="${sid}" ${db.sectionvisibility[sid]="" !="=" false="" ?="" 'checked'="" :="" ''}="">
+            </label>
+          `).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:#fbbf24;">📑 Apartados Personalizados y Tarjetas (${db.customSections.length})</strong>
+          <button type="button" class="mini-btn" id="pi-add-csec-btn">+ Añadir Apartado</button>
+        </div>
+        ${db.customSections.map((cs, idx) =&gt; `
+          <div style="padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.03);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <strong>Apartado #${idx+1} · ${esc(cs.title || 'Sin título')}</strong>
+              <button type="button" class="mini-btn danger" data-cs-del="${idx}">🗑️</button>
+            </div>
+            <div class="field-row">
+              <div class="field-group"><label>Etiqueta superior (Kicker)</label><input class="ed-input" data-cs-f="${idx}:kicker" value="${esc(cs.kicker || '')}"></div>
+              <div class="field-group"><label>Título principal</label><input class="ed-input" data-cs-f="${idx}:title" value="${esc(cs.title || '')}"></div>
+            </div>
+            <div class="field-group"><label>Subtítulo</label><input class="ed-input" data-cs-f="${idx}:subtitle" value="${esc(cs.subtitle || '')}"></div>
+            <div class="field-group"><label>Texto libre del apartado</label><textarea class="ed-textarea" style="min-height:54px;" data-cs-f="${idx}:body">${esc(cs.body || '')}</textarea></div>
+            <div style="margin-top:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span style="font-size:12px;color:#38bdf8;font-weight:600;">Tarjetas dentro de este apartado (${(cs.cards||[]).length})</span>
+                <button type="button" class="mini-btn" data-cs-addcard="${idx}">+ Añadir tarjeta</button>
+              </div>
+              ${(cs.cards || []).map((cd, cidx) =&gt; `
+                <div style="padding:8px;border:1px dashed rgba(56,189,248,.35);border-radius:8px;margin-bottom:6px;">
+                  <div class="field-row">
+                    <div class="field-group"><label>Etiqueta</label><input class="ed-input" data-csc-f="${idx}:${cidx}:tag" value="${esc(cd.tag || '')}"></div>
+                    <div class="field-group"><label>Título</label><input class="ed-input" data-csc-f="${idx}:${cidx}:title" value="${esc(cd.title || '')}"></div>
+                    <div class="field-group"><label>Enlace</label><input class="ed-input" data-csc-f="${idx}:${cidx}:link" value="${esc(cd.link || '')}"></div>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input class="ed-input" data-csc-f="${idx}:${cidx}:text" value="${esc(cd.text || '')}" placeholder="Texto de la tarjeta...">
+                    <button type="button" class="mini-btn danger" data-csc-del="${idx}:${cidx}">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      `;
+      body.querySelector('#pi-add-csec-btn').onclick = () =&gt; { const d = getDb(); d.customSections.push({ kicker:'', title:'Nuevo Apartado', subtitle:'', body:'', cards:[] }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); };
+      body.onchange = (e) =&gt; { const chk = e.target.closest('[data-sec-vis]'); if (chk) { const d = getDb(); d.sectionVisibility = d.sectionVisibility || {}; d.sectionVisibility[chk.dataset.secVis] = chk.checked; saveDb(d); } };
+      body.oninput = (e) =&gt; {
+        const d = getDb();
+        const csInp = e.target.closest('[data-cs-f]');
+        if (csInp) { const [i, k] = csInp.getAttribute('data-cs-f').split(':'); if (d.customSections?.[+i]) { d.customSections[+i][k] = csInp.value; saveDb(d); } return; }
+        const cscInp = e.target.closest('[data-csc-f]');
+        if (cscInp) { const [i, ci, k] = cscInp.getAttribute('data-csc-f').split(':'); if (d.customSections?.[+i]?.cards?.[+ci]) { d.customSections[+i].cards[+ci][k] = cscInp.value; saveDb(d); } }
+      };
+      body.onclick = (e) =&gt; {
+        const d = getDb();
+        const delCs = e.target.closest('[data-cs-del]'); if (delCs) { d.customSections.splice(+delCs.dataset.csDel, 1); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); return; }
+        const addCd = e.target.closest('[data-cs-addcard]'); if (addCd) { const s = d.customSections[+addCd.dataset.csAddcard]; s.cards = s.cards || []; s.cards.push({ tag:'', title:'', link:'', text:'' }); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); return; }
+        const delCd = e.target.closest('[data-csc-del]'); if (delCd) { const [i, ci] = delCd.dataset.cscDel.split(':'); d.customSections[+i].cards.splice(+ci, 1); saveDb(d); body.dataset.piRendered=''; renderEnhancedEditorTab(); }
+      };
+      return;
+    }
+
+    body.dataset.piRendered = '';
+  };
+
+  document.addEventListener('click', (e) =&gt; {
+    if (e.target.closest('#editor-tabs .tab-btn, #editor-tabs button, #open-editor-btn')) {
+      const body = document.getElementById('editor-modal-body');
+      if (body) body.dataset.piRendered = '';
+      setTimeout(renderEnhancedEditorTab, 40);
+    }
+  }, true);
+  setInterval(renderEnhancedEditorTab, 350);
+})();
+/* PI_FULL_TABS_RECOVERY_END */
+/* PI_SAVE_PENDRIVE_FIX_START */
+;(()=&gt;{
+  if(window._piSavePendriveFixV1) return;
+  window._piSavePendriveFixV1 = true;
+
+  const DB_KEY = 'paleoiberia_db_state_v7';
+  const EXTRA_KEYS = [
+    ['pi_excavation_cfg_v3', 'pi-excavations-data'],
+    ['pi_taxon_extra_v1', 'pi-taxon-extra-data']
+  ];
+
+  const showSaveToast = (msg, ok = true) =&gt; {
+    let t = document.getElementById('pi-save-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'pi-save-toast';
+      t.style.cssText = 'position:fixed;bottom:64px;right:16px;z-index:2147483647;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.55);transition:opacity .25s;';
+      document.body.appendChild(t);
+    }
+    t.style.background = ok ? '#065f46' : '#991b1b';
+    t.style.border = ok ? '1px solid #34d399' : '1px solid #f87171';
+    t.style.color = '#fff';
+    t.style.opacity = '1';
+    t.textContent = msg;
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() =&gt; { t.style.opacity = '0'; }, 4000);
+  };
+
+  const buildCleanHtmlSnapshot = () =&gt; {
+    const rawDb = localStorage.getItem(DB_KEY);
+    if (rawDb) {
+      let initEl = document.getElementById('paleoiberia-initial-data');
+      if (!initEl) {
+        initEl = document.createElement('script');
+        initEl.id = 'paleoiberia-initial-data';
+        initEl.type = 'application/json';
+        document.body.appendChild(initEl);
+      }
+      initEl.textContent = rawDb;
+    }
+    for (const [lsKey, scId] of EXTRA_KEYS) {
+      const val = localStorage.getItem(lsKey);
+      if (val) {
+        let scEl = document.getElementById(scId);
+        if (!scEl) {
+          scEl = document.createElement('script');
+          scEl.id = scId;
+          scEl.type = 'application/json';
+          document.body.appendChild(scEl);
+        }
+        scEl.textContent = val;
+      }
+    }
+
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('#pi-unified-script, #pi-save-toast, #pi-autosave-pill').forEach(el =&gt; el.remove());
+    const modal = clone.querySelector('#editor-modal');
+    if (modal) {
+      modal.classList.remove('open');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+    return '\n' + clone.outerHTML;
+  };
+
+  window.piSaveToPendriveNow = async () =&gt; {
+    const htmlOut = buildCleanHtmlSnapshot();
+    const hr = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    if (location.protocol.startsWith('http')) {
+      try {
+        const resp = await fetch('/__save_editor__', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+          body: htmlOut
+        });
+        if (resp.ok) {
+          showSaveToast(`✅ Guardado directo en pendrive (${hr})`, true);
+          return;
+        }
+      } catch (_) {}
+    }
+
+    // Respaldo automático si no estaba abierto desde Iniciar-Editor.bat
+    const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'editor-base-de-datos.html';
+    a.click();
+    showSaveToast(`⚠️ Servidor .bat no detectado: descargado en Descargas (${hr})`, false);
+  };
+
+  document.addEventListener('click', (e) =&gt; {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    const txt = (btn.textContent || '').toLowerCase();
+    if (txt.includes('guardar en pendrive') || txt.includes('guardar html')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.piSaveToPendriveNow();
+    }
+  }, true);
+})();
+/* PI_SAVE_PENDRIVE_FIX_END */</script[^></script[^></script[^><div id="pi-github-pill" style="position: fixed; top: 10px; right: 12px; z-index: 99999; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: rgb(28, 25, 23); border: 1px solid rgb(87, 83, 78); padding: 6px 10px; border-radius: 999px; box-shadow: rgba(0, 0, 0, 0.75) 0px 8px 25px; font-size: 12px; color: rgb(231, 229, 228);">
+      <span id="pi-gh-status" style="font-weight: 600; color: rgb(251, 191, 36);">⏳ Subiendo datos.json...</span>
       <button type="button" id="pi-bar-edit-all" style="background:#d97706;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:11.5px;">✏️ Editar TODO</button>
       <button type="button" id="pi-gh-cfg-btn" style="background:#292524;color:#e7e5e4;border:1px solid #57534e;border-radius:999px;padding:4px 9px;cursor:pointer;font-size:11.5px;">⚙️ GitHub</button>
       <button type="button" id="pi-gh-sync-btn" style="background:#059669;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:11.5px;">☁️ Sync datos.json</button>
-      <button type="button" id="pi-gh-pub-btn" style="background:#7c3aed;color:#fff;border:none;border-radius:999px;padding:4px 11px;cursor:pointer;font-weight:700;font-size:11.5px;">🌐 Publicar web</button>
+      <button type="button" id="pi-gh-pub-btn" style="background:#7c3aed;color:#fff;border:none;border-radius:999px;padding:4px 11px;cursor:pointer;font-weight:700;font-size:11.5px;" disabled="">🌐 Publicar web</button>
       <button type="button" id="pi-gh-save-btn" style="background:#0284c7;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:11.5px;">💾 Guardar HTML</button>
     </div><script id="pi-public-live">(()=>{fetch('./datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j._taxonExtra){const tx=document.getElementById('pi-taxon-extra-data');if(tx)tx.textContent=JSON.stringify(j._taxonExtra);localStorage.setItem('pi_taxon_extra_v1',JSON.stringify(j._taxonExtra));delete j._taxonExtra;}if(j._excavations){const ex=document.getElementById('pi-excavations-data');if(ex)ex.textContent=JSON.stringify(j._excavations);delete j._excavations;}delete j.updatedAt;const s=JSON.stringify(j);localStorage.setItem('paleoiberia_db_state_v7',s);const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=s;if(typeof window.applyThemeAndLogo==='function')window.applyThemeAndLogo();if(typeof window.renderAll==='function')window.renderAll();}).catch(()=>{});})();</script>
 <script id="pi-visitor-phylo-guard">
