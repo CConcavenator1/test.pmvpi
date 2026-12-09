@@ -7570,45 +7570,45 @@
       </div>`r`n<script id="pi-public-live">(()=>{fetch('./datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j._taxonExtra){const tx=document.getElementById('pi-taxon-extra-data');if(tx)tx.textContent=JSON.stringify(j._taxonExtra);localStorage.setItem('pi_taxon_extra_v1',JSON.stringify(j._taxonExtra));delete j._taxonExtra;}if(j._excavations){const ex=document.getElementById('pi-excavations-data');if(ex)ex.textContent=JSON.stringify(j._excavations);delete j._excavations;}delete j.updatedAt;const s=JSON.stringify(j);localStorage.setItem('paleoiberia_db_state_v7',s);const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=s;if(typeof window.applyThemeAndLogo==='function')window.applyThemeAndLogo();if(typeof window.renderAll==='function')window.renderAll();}).catch(()=>{});})();</script>
 <script id="pi-visitor-phylo-guard">
 (()=>{
-  const fixVisitorPhyloPreserveGeo = () => {
+  const cleanVisitorPhylogenyLayout = () => {
     try {
       const el = document.getElementById('paleoiberia-initial-data');
       const db = el && el.textContent ? JSON.parse(el.textContent) : null;
       const nodes = Array.isArray(db?.phylo?.nodes) ? db.phylo.nodes
                   : Array.isArray(db?.phylo) ? db.phylo
                   : Array.isArray(db?.phyloNodes) ? db.phyloNodes : [];
+      const isEmpty = !nodes.length;
 
-      if (db && (db.phyloCustomized || nodes.length === 0)) {
-        const svg = document.querySelector('#filogenia svg, #phylo-svg, #cladogram-svg');
-        if (svg && /TURIASAURIA/i.test(svg.textContent || '') && /Sin taxones asignados/i.test(svg.textContent || '')) {
-          // Borrar solo los nodos/ramas del árbol plantilla (y > 95) conservando intacta la escala geológica superior
-          svg.querySelectorAll('.phylo-node-group, [data-node-id], [data-clade]').forEach(n => n.remove());
-          svg.querySelectorAll('g, path, line, rect, circle, text').forEach(node => {
-            if (node.closest('[data-geo], .geo-scale, #geo-scale-group')) return;
-            const txt = (node.textContent || '').trim();
-            if (/^(DINOSAURIA|ORNITHISCHIA|SAURISCHIA|THYREOPHORA|STEGOSAURIA|STEGOSAURIDAE|ORNITHOPODA|IGUANODONTIA|SAUROPODA|TURIASAURIA|MACRONARIA|THEROPODA|SPINOSAURIDAE|CARNOSAURIA|COELUROSAURIA|Sin taxones asignados)$/i.test(txt)) {
-              const grp = node.closest('g');
-              if (grp && grp !== svg && !/Triásico|Jurásico|Cretácico/i.test(grp.textContent || '')) grp.remove();
-              else node.remove();
-            }
-          });
-          // Limpiar líneas y círculos del árbol en la zona inferior (y > 95) sin tocar la tabla geológica superior
-          svg.querySelectorAll('path, line, circle').forEach(elShape => {
-            if (elShape.closest('[data-geo], .geo-scale, #geo-scale-group')) return;
-            const yVal = parseFloat(elShape.getAttribute('y1') || elShape.getAttribute('cy') || '0');
-            const dAttr = elShape.getAttribute('d') || '';
-            const mMatch = dAttr.match(/Ms*[d.-]+[s,]+([d.-]+)/i);
-            const pathY = mMatch ? parseFloat(mMatch[1]) : 0;
-            if (yVal > 95 || pathY > 95) elShape.remove();
-          });
+      // 1. Si el árbol está vacío, ocultar la caja negra gigante superior del SVG para que no empuje la tabla geológica
+      document.querySelectorAll('#filogenia svg, #phylo-svg, #cladogram-svg').forEach(svg => {
+        const txt = svg.textContent || '';
+        const hasDefaultPlantilla = /TURIASAURIA/i.test(txt) && /Sin taxones asignados/i.test(txt);
+        const hasUpdatingNotice = /Cladograma en actualizaci[oó]n/i.test(txt);
+        if (isEmpty && (hasDefaultPlantilla || hasUpdatingNotice || svg.children.length <= 2)) {
+          const wrap = svg.closest('div[style*="overflow"], .overflow-x-auto, #phylo-scroll-wrap') || svg.parentElement;
+          if (wrap && !wrap.querySelector('select, input')) {
+            wrap.style.display = 'none';
+          } else {
+            svg.style.display = 'none';
+          }
         }
-      }
+      });
+
+      // 2. Sustituir el aviso de "Ábrelo en Editar TODO" por un texto limpio para visitantes
+      const sec = document.getElementById('filogenia') || document.body;
+      sec.querySelectorAll('p, div, span').forEach(node => {
+        if (node.children.length === 0 && /Editar TODO.*Cladograma/i.test(node.textContent || '')) {
+          node.textContent = 'Cladograma en actualización — Próximamente se incorporarán las ramas filogenéticas ibéricas.';
+          node.style.textAlign = 'center';
+        }
+      });
     } catch (_) {}
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixVisitorPhyloPreserveGeo);
-  else fixVisitorPhyloPreserveGeo();
-  setTimeout(fixVisitorPhyloPreserveGeo, 250);
-  setTimeout(fixVisitorPhyloPreserveGeo, 900);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanVisitorPhylogenyLayout);
+  else cleanVisitorPhylogenyLayout();
+  setTimeout(cleanVisitorPhylogenyLayout, 200);
+  setTimeout(cleanVisitorPhylogenyLayout, 800);
 })();
 </script>
 <script id="pi-taxon-extra-data" type="application/json">{}</script>
