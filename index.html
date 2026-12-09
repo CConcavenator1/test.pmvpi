@@ -11307,6 +11307,81 @@
   obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script><script id="pi-public-live">(()=>{fetch('./datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(j._taxonExtra){const tx=document.getElementById('pi-taxon-extra-data');if(tx)tx.textContent=JSON.stringify(j._taxonExtra);localStorage.setItem('pi_taxon_extra_v1',JSON.stringify(j._taxonExtra));delete j._taxonExtra;}if(j._excavations){const ex=document.getElementById('pi-excavations-data');if(ex)ex.textContent=JSON.stringify(j._excavations);delete j._excavations;}delete j.updatedAt;const s=JSON.stringify(j);localStorage.setItem('paleoiberia_db_state_v7',s);const el=document.getElementById('paleoiberia-initial-data');if(el)el.textContent=s;if(typeof window.applyThemeAndLogo==='function')window.applyThemeAndLogo();if(typeof window.renderAll==='function')window.renderAll();}).catch(()=>{});})();</script>
+<script id="pi-clado-scroll-lock">
+
+(() => {
+  if (window._piCladoScrollLockV1) return;
+  window._piCladoScrollLockV1 = true;
+
+  let savedX = 0;
+  let savedY = 0;
+  let isRestoring = false;
+
+  const getScrollContainers = () => {
+    const sec = document.getElementById('filogenia');
+    if (!sec) return [];
+    return Array.from(sec.querySelectorAll('div')).filter(el => {
+      const ov = getComputedStyle(el).overflowX;
+      return (ov === 'auto' || ov === 'scroll' || el.classList.contains('cladogram-scroll') || el.classList.contains('overflow-x-auto')) && el.scrollWidth > el.clientWidth;
+    });
+  };
+
+  // Guardar la posición exacta cada vez que el usuario desplaza la barra
+  document.addEventListener('scroll', (e) => {
+    if (isRestoring) return;
+    const sec = document.getElementById('filogenia');
+    if (!sec || !sec.contains(e.target)) return;
+    const el = e.target;
+    if (el.scrollWidth > el.clientWidth) {
+      savedX = el.scrollLeft;
+      savedY = el.scrollTop;
+    }
+  }, { capture: true, passive: true });
+
+  const restoreScroll = () => {
+    const containers = getScrollContainers();
+    if (!containers.length) return;
+    isRestoring = true;
+    containers.forEach(el => {
+      if (savedX > 0 && Math.abs(el.scrollLeft - savedX) > 2) {
+        el.scrollLeft = savedX;
+      }
+      if (savedY > 0 && Math.abs(el.scrollTop - savedY) > 2) {
+        el.scrollTop = savedY;
+      }
+    });
+    requestAnimationFrame(() => { isRestoring = false; });
+  };
+
+  // Restaurar inmediatamente si cualquier script redibuja el árbol
+  const attachObserver = () => {
+    const sec = document.getElementById('filogenia');
+    if (!sec) return;
+    const obs = new MutationObserver(() => {
+      restoreScroll();
+      setTimeout(restoreScroll, 0);
+      setTimeout(restoreScroll, 50);
+    });
+    obs.observe(sec, { childList: true, subtree: true, attributes: true });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachObserver);
+  } else {
+    attachObserver();
+  }
+
+  // Reaplicar tras soltar el ratón o el dedo sobre la barra
+  ['mouseup', 'touchend', 'pointerup'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      setTimeout(restoreScroll, 0);
+      setTimeout(restoreScroll, 40);
+      setTimeout(restoreScroll, 120);
+    }, true);
+  });
+})();
+
+</script>
 <script id="pi-taxon-extra-data" type="application/json">{"dacentrurus-armatus":{"authorYear":"(Owen, 1875) Lucas, 1902","etymology":"Del griego da- ('muy'), kentron ('púa/espina') y oura ('cola'): 'cola muy espinosa'; armatus = 'armado'.","subclade":"Dacentrurinae (Stegosauridae)","stage":"Kimmeridgiense – Titoniense","ageMa":"154 – 145 Ma","province":"Aragón · Teruel (Riodeva, El Castellar) / C. Valenciana · Valencia (Alpuente)","lengthM":"~6,0 – 7,0 m","heightM":"~2,0 – 2,3 m","massKg":"~2.500 – 4.000 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo graviportal","holotypeCode":"NHMUK PV OR 46013 (holotipo Reino Unido); material referido en MAP/Dinópolis y Museo de Alpuente","repository":"Museo Aragonés de Paleontología / Dinópolis (Teruel) y Museo Paleontológico de Alpuente (Valencia)","paleoenv":"Medios costeros, deltaicos y de llanura mareal subtropical (Fm. Villar del Arzobispo); asociado a icnitas Deltapodus ibericus.","anatomy":"Pelvis muy ancha y robusta, centros vertebrales macizos con procesos transversos dorsales en ángulo bajo, placas dorsales gruesas, espinas caudales (thagomizer) y cráneo articulado excepcional de Riodeva (~150 Ma).","bibliography":"Cobos et al. (2010) PPP; Sánchez-Fenollosa et al. (2024) Zool. J. Linn. Soc.; Sánchez-Fenollosa & Cobos (2025) Vertebrate Zoology."},"miragaia-longicollum":{"authorYear":"Mateus, Maidment & Christiansen, 2009","etymology":"De Miragaia (parroquia portuguesa de Lourinhã donde se descubrió el holotipo) y el latín longus ('largo') + collum ('cuello').","subclade":"Stegosauridae · Dacentrurinae","stage":"Kimmeridgiense superior – Titoniense inferior","ageMa":"152 – 148 Ma","province":"Región Oeste · Distrito de Lisboa (Lourinhã)","lengthM":"~6,0 – 6,5 m (adulto)","heightM":"~1,8 – 2,0 m","massKg":"~2.000 kg (~2,0 t)","diet":"Herbívoro ramoneador de altura baja a media","locomotion":"Cuadrúpedo graviportal","holotypeCode":"ML 433 (Holotipo); ML 433-A (juvenil referido); MG 4863 (esqueleto referido de Atalaia)","repository":"Museu da Lourinhã (Lourinhã) y Museu Geológico / LNEG (Lisboa)","paleoenv":"Llanuras aluviales, deltas y zonas costeras subtropicales de la Cuenca Lusitánica; holotipo preservado parcialmente articulado.","anatomy":"Al menos 17 vértebras cervicales con costillas fusionadas; premaxilares con punta medial aguda dentro de una escotadura en 'W'; espinas neurales cervicales posteriores y dorsales anteriores expandidas transversalmente; placas cervicales triangulares con muesca anterosuperior.","paleobio":"Convergencia evolutiva con los saurópodos mediante cervicalización de vértebras dorsales para ampliar su rango de ramoneo; cola capaz de generar golpes de alta velocidad frente a depredadores como Torvosaurus.","bibliography":"Mateus et al. (2009), Proc. R. Soc. B 276: 1815–1821; Costa & Mateus (2019), PLoS ONE 14(11): e0224263; Sánchez-Fenollosa et al. (2024), Zool. J. Linn. Soc. 203(3); Costa et al. (2025)."},"stegosaurus-ungulatus":{"authorYear":"Marsh, 1879 (referido en Portugal por Escaso et al., 2007)","etymology":"Del griego stegos ('tejado/cubierta') + sauros ('lagarto') y el latín ungulatus ('con pezuñas').","subclade":"Stegosauridae · Stegosaurinae","stage":"Kimmeridgiense superior – Titoniense inferior","ageMa":"152 – 148 Ma","province":"Región Centro · Distrito de Leiria (Batalha)","lengthM":"~7,0 – 9,0 m","heightM":"~2,5 – 3,0 m","massKg":"~3.500 – 5.000 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo graviportal","holotypeCode":"LHNB(CN) 1 (ejemplar referido de Casal Novo); YPM 1853 (holotipo original en Wyoming, EE. UU.)","repository":"Laboratório de História Natural da Batalha (LHNB, Batalha, Portugal)","paleoenv":"Llanuras aluviales y depósitos fluviales de la Cuenca Lusitánica (Fm. Alcobaça), en arenas gruesas intercaladas con arcillas con restos vegetales y pedogénesis.","anatomy":"Diente, 5 vértebras cervicales (incluido axis), 5 dorsales, 3 caudales, costillas, chevrons, ilion parcial, tibia, fíbula, astrágalo y calcáneo derechos, y una placa cervical estrecha.","paleobio":"Demuestra la dispersión de dinosaurios entre la Formación Morrison (Norteamérica) y la Cuenca Lusitánica (Iberia) antes de la apertura completa del Atlántico Norte.","bibliography":"Marsh (1879), Am. J. Sci. 18: 501–505; Escaso et al. (2007), Naturwissenschaften 94(5): 367–374; Maidment et al. (2015), PLoS ONE 10(10): e0138352."},"lusitanosaurus-liasicus":{"authorYear":"Lapparent & Zbyszewski, 1957","etymology":"De Lusitania (nombre romano de la región de Portugal) + griego sauros ('lagarto') y liasicus (referido al Lías / Jurásico Inferior).","subclade":"Thyreophora basal (incertae sedis)","stage":"Sinemuriense superior","ageMa":"193 – 190 Ma","province":"Región Centro · Distrito de Leiria (Marinha Grande)","lengthM":"~4,0 – 5,0 m (estimado)","heightM":"~1,3 – 1,6 m","massKg":"~300 – 500 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo facultativo / semibípedo","holotypeCode":"Holotipo histórico del Museu Mineralógico e Geológico de Lisboa (maxilar izquierdo con 7 dientes; destruido en el incendio de 1978)","repository":"Museu Nacional de História Natural e da Ciência (MUHNAC, Lisboa — ejemplar original perdido en 1978)","paleoenv":"Calizas y margas marinas someras/marginales de la Formación de Coimbra (Sinemuriense superior), asociadas a ammonites (Oxynoticeras, Bifericeras) y peces (Proleptolepis).","anatomy":"Fragmento anterior de maxilar izquierdo de 10,5 cm con 7 dientes espatulados denticulados con cúspides basilares marcadas, de tamaño aproximadamente doble al de Scelidosaurus harrisonii.","paleobio":"Es el dinosaurio óseo más antiguo conocido de Portugal y de toda la Península Ibérica, documentando la presencia temprana de tireóforos en el margen atlántico europeo durante el Jurásico Inferior.","bibliography":"Lapparent & Zbyszewski (1957), Mém. Serv. Géol. Portugal 2: 1–63; Antunes & Mateus (2003), C. R. Palevol 2: 77–95; Maidment et al. (2008), J. Syst. Palaeontol. 6(4): 367–407."},"tx-dracopelta-1796812597756":{"authorYear":"Galton, 1980","etymology":"Del latín draco («dragón») y el griego pelte («escudo pequeño»), «escudo de dragón»; zbyszewskii honra al geólogo y paleontólogo Georges Zbyszewski.","subclade":"Ankylosauria basal","stage":"Titoniense","ageMa":"~149 – 145 Ma","province":"Distrito de Lisboa · Municipio de Mafra (Barril / Praia da Assenta Sul)","lengthM":"~3,0 – 4,0 m","heightM":"~0,9 – 1,2 m","massKg":"~300 – 500 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo obligado","holotypeCode":"MG 3 (antes IGM 5787 / IGM 3)","repository":"Museu Geológico — LNEG (Lisboa, Portugal)","paleoenv":"Areniscas grises con nódulos carbonatados del Miembro Assenta (Fm. Lourinhã), depositadas en un entorno fluvial-costero y llanura de inundación.","anatomy":"Esqueleto parcial articulado con 12 vértebras dorsales, costillas proximales, caja torácica con osteodermos subcirculares, ovalados y lunados sin quillas afiladas y mano corta y ancha con unguales en pezuña.","paleobio":"Hallado hacia 1963–1964 por Leonel Trindade; constituye uno de los anquilosaurios más antiguos y mejor articulados del Jurásico Superior europeo.","bibliography":"Galton (1980), Geobios 13(3): 451–457; Pereda-Suberbiola et al. (2005); Russo & Mateus (2021)."},"tx-polacanthus-es-1796818273277":{"authorYear":"Huxley, 1867 (material español referido: Pereda-Suberbiola et al., 1999, 2007)","etymology":"Del griego polys («muchos») y akantha («espina»), en alusión a las grandes espinas dérmicas que protegían su dorso y flancos.","subclade":"Polacanthidae / Nodosauridae","stage":"Hauteriviense superior – Barremiense","ageMa":"~130 – 125 Ma","province":"Castellón (Morella) · Teruel (Galve, Mirambel, Aliaga) · Burgos (Salas de los Infantes)","lengthM":"~4,0 – 5,0 m","heightM":"~1,2 – 1,4 m","massKg":"~1.000 – 1.500 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo obligado","holotypeCode":"Material referido ibérico (CMP-MS, MPG, MDS)","repository":"Museu Temps de Dinosaures (Morella) · Museo Paleontológico de Galve / Dinópolis · MDS (Salas de los Infantes)","paleoenv":"Sistemas deltaicos, marismas costeras y llanuras aluviales del Cretácico Inferior en las cuencas del Maestrazgo y de Cameros.","anatomy":"Espinas presacras y caudales estrechas y alargadas, placas dérmicas con quillas asimétricas, escudo pélvico coosificado con ornamentación tuberculada y vértebras dorsales y caudales.","paleobio":"Confirma el intercambio faunístico entre la península ibérica y el sur de Inglaterra (Grupo Wealden) durante el Barremiense.","bibliography":"Pereda-Suberbiola et al. (1999, 2007); Ruiz-Omeñaca et al. (2004); Gasulla et al. (2011)."},"tx-europelta-carbonensis-1796818273278":{"authorYear":"Kirkland, Alcalá, Loewen, Espílez, Mampel & Wiersma, 2013","etymology":"Europelta («escudo de Europa», del griego Europe + pelte); carbonensis («del carbón»), por la mina de lignito Santa María donde fue descubierto.","subclade":"Struthiosaurinae","stage":"Albiense inferior","ageMa":"~113 – 110 Ma","province":"Aragón · Provincia de Teruel · Ariño (Mina Santa María, AR-1)","lengthM":"~4,5 – 5,0 m","heightM":"~1,3 – 1,5 m","massKg":"~1.500 – 2.000 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo obligado","holotypeCode":"AR-1/10 (holotipo) y AR-1/31 (paratipo)","repository":"Fundación Conjunto Paleontológico de Teruel-Dinópolis (Museo Aragonés de Paleontología, Teruel)","paleoenv":"Depósitos pantanosos y estuarinos ricos en materia orgánica y lignito de la Formación Escucha (Cuenca del Maestrazgo).","anatomy":"Cráneo piriforme con techo cubierto por un gran osteodermo único, cuerno yugal formado por el cuadratojugal, cuadrado corto y ancho, sin paladar secundario, escudo pélvico fusionado y sin maza caudal.","paleobio":"Miembro más antiguo conocido de Struthiosaurinae; documenta la diferenciación de los nodosáuridos europeos tras la apertura del Atlántico Norte.","bibliography":"Kirkland et al. (2013), PLOS ONE 8(12): e81734."},"tx-struthiosaurus-es-1796818273279":{"authorYear":"Bunzel, 1871 (material español referido: Pereda-Suberbiola, 1999; Pereda-Suberbiola & Galton, 2001)","etymology":"Del griego strouthios («avestruz») y sauros («lagarto»), por la ligereza de ciertos huesos craneales y cervicales comparados originalmente con aves.","subclade":"Struthiosaurinae","stage":"Campaniense superior – Maastrichtiense","ageMa":"~74 – 66 Ma","province":"Burgos (Laño) · Valencia (Chera) · Lleida y Huesca (Cuenca de Tremp / Arén) · Cuenca (Lo Hueco)","lengthM":"~2,0 – 2,5 m","heightM":"~0,7 – 0,9 m","massKg":"~100 – 200 kg","diet":"Herbívoro ramoneador bajo","locomotion":"Cuadrúpedo obligado","holotypeCode":"Material referido ibérico (ej. MCNA 7420 en Laño; colecciones de Chera, Tremp y Lo Hueco)","repository":"Museo de Ciencias Naturales de Álava (MCNA) · MUPA (Cuenca) · Museu de la Conca Dellà (Isona) · Colección Museística de Chera","paleoenv":"Sistemas fluviales, llanuras costeras y lagunas del archipiélago europeo ibero-armoricano al final del Cretácico.","anatomy":"Nodosáurido pequeño y ligero con osteodermos quillados de base excavada, espinas cervicales y escapulares alargadas, dientes foliáceos pequeños con cíngulo basal y extremidades esbeltas.","paleobio":"Ejemplo clásico de enanismo insular en las islas europeas del Cretácico Superior, donde convivió con titanosaurios, rabdodóntidos y hadrosauroideos.","bibliography":"Pereda-Suberbiola (1999); Pereda-Suberbiola & Galton (2001); Garcia & Pereda-Suberbiola (2003); Company et al. (2015)."}}</script>
 <script id="pi-visitor-public-runtime">
 (() => {
